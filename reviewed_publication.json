@@ -240,5 +240,146 @@
     "previous_url": "https://www.visit-shizuoka.com/event/detail_669.html",
     "replaces_hash": "ac3a19ae3a0b47d35b6b6d9179a53f898fbf1486f4573527d823b4e2f8a1ad63",
     "review_note": "観光協会の個別ページの開催年・日時・会場・料金を確認。不明項目は不明と明記し、設備条件の推測を除去。"
+  },
+  {
+    "checked_on": "2026-12-09",
+    "source_url": "https://www.city.shizuoka.lg.jp/s9635/s013783.html",
+    "record": {
+      "item_type": "event",
+      "title": "街角に息づく芹沢デザイン",
+      "date_str": "2026年10月10日〜2026年12月13日",
+      "location": "静岡市立芹沢銈介美術館",
+      "city": "静岡市",
+      "address": "静岡県静岡市駿河区登呂5丁目10-5",
+      "lat": 0.0,
+      "lng": 0.0,
+      "google_maps_url": "https://maps.google.com/?q=%E9%9D%99%E5%B2%A1%E5%B8%82%20%E9%9D%99%E5%B2%A1%E5%B8%82%E7%AB%8B%E8%8A%B9%E6%B2%A2%E9%8A%88%E4%BB%8B%E7%BE%8E%E8%A1%93%E9%A4%A8%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E9%9D%99%E5%B2%A1%E5%B8%82%E9%A7%BF%E6%B2%B3%E5%8C%BA%E7%99%BB%E5%91%825%E4%B8%81%E7%9B%AE10-5",
+      "official_url": "https://www.city.shizuoka.lg.jp/s9635/s013783.html",
+      "tags": "静岡市,イベント",
+      "summary": "静岡市の静岡市立芹沢銈介美術館で開催予定です。",
+      "description": "日程：2026年10月10日〜2026年12月13日（期間内の実施日は公式案内をご確認ください）\n会場：静岡市立芹沢銈介美術館（静岡市）\n時間：9:00〜16:30。月曜休館（10月12日・11月23日は開館）。10月13日・11月4日・11月24日も休館。\n料金：一般420円（その他の区分は公式案内へ）\n予約・参加条件：公式案内をご確認ください\n出典：静岡市公式イベント情報（2026年12月9日確認）\n開催状況は、出発前に出典の最新情報をご確認ください。",
+      "image_url": "https://images.unsplash.com/photo-1578637387939-43c525550085?auto=format&fit=crop&w=800&q=80",
+      "fee": "一般420円（その他の区分は公式案内へ）",
+      "organizer": "出典をご確認ください",
+      "parking_info": "公式案内をご確認ください",
+      "target_age": "公式案内をご確認ください",
+      "is_free_parking": 0,
+      "is_stroller_ok": 0,
+      "is_rainy_ok": 0,
+      "category_scene": "一般"
+    },
+    "schedule": {
+      "closed_weekdays": [
+        1
+      ],
+      "closed_dates": [
+        "2026-10-13",
+        "2026-11-04",
+        "2026-11-24"
+      ],
+      "open_dates": [
+        "2026-10-12",
+        "2026-11-23"
+      ]
+    }
+  },
+  {
+    "checked_on": "2026-12-09",
+    "source_url": "https://shizubi.jp/exhibition/20261128_edwardgorey/261128_01.php",
+    "record": {
+      "item_type": "event",
+      "title": "「エドワード・ゴーリー 秘密のメッセージ」展",
+      "date_str": "2026年11月28日〜2027年1月11日",
+      "location": "静岡市美術館（葵タワー3階）",
+      "city": "静岡市",
+      "address": "",
+      "lat": 0.0,
+      "lng": 0.0,
+      "google_maps_url": "https://maps.google.com/?q=%E9%9D%99%E5%B2%A1%E5%B8%82%20%E9%9D%99%E5%B2%A1%E5%B8%82%E7%BE%8E%E8%A1%93%E9%A4%A8%EF%BC%88%E8%91%B5%E3%82%BF%E3%83%AF%E3%83%BC3%E9%9A%8E%EF%BC%89%20",
+      "official_url": "https://shizubi.jp/exhibition/20261128_edwardgorey/261128_01.php",
+      "tags": "",
+      "summary": "静岡市の静岡市美術館（葵タワー3階）で開催予定です。",
+      "description": "日程：2026年11月28日〜2027年1月11日（期間内の実施日は公式案内をご確認ください）\n会場：静岡市美術館（葵タワー3階）（静岡市）\n時間：10:00〜19:00（展示室への入場は18:30まで）。月曜と12月28日〜1月1日は休館。1月11日は開館。\n料金：当日一般1,500円（他の区分は公式案内へ）\n予約・参加条件：公式案内をご確認ください\n出典：静岡市美術館（2026年12月9日確認）\n開催状況は、出発前に出典の最新情報をご確認ください。",
+      "image_url": "",
+      "fee": "当日一般1,500円（他の区分は公式案内へ）",
+      "organizer": "",
+      "parking_info": "公式案内をご確認ください",
+      "target_age": "公式案内をご確認ください",
+      "is_free_parking": 0,
+      "is_stroller_ok": 0,
+      "is_rainy_ok": 0,
+      "category_scene": "ファミリー向け"
+    },
+    "schedule": {
+      "closed_weekdays": [
+        1
+      ],
+      "closed_dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "open_dates": [
+        "2027-01-11"
+      ]
+    }
+  },
+  {
+    "checked_on": "2026-12-09",
+    "source_url": "https://www.numazu-kousya.jp/culture/cultural_project/cultural_project.html",
+    "record": {
+      "item_type": "event",
+      "title": "ぬまかるクラフト展2026 ～ふゆいろの出会い～",
+      "date_str": "2026年12月12日〜2026年12月13日",
+      "location": "沼津市民文化センター 展示室",
+      "city": "沼津市",
+      "address": "",
+      "lat": 0.0,
+      "lng": 0.0,
+      "google_maps_url": "https://maps.google.com/?q=%E6%B2%BC%E6%B4%A5%E5%B8%82%20%E6%B2%BC%E6%B4%A5%E5%B8%82%E6%B0%91%E6%96%87%E5%8C%96%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E5%B1%95%E7%A4%BA%E5%AE%A4%20",
+      "official_url": "https://www.numazu-kousya.jp/culture/cultural_project/cultural_project.html",
+      "tags": "",
+      "summary": "沼津市の沼津市民文化センター 展示室で開催予定です。",
+      "description": "日程：2026年12月12日〜2026年12月13日（期間内の実施日は公式案内をご確認ください）\n会場：沼津市民文化センター 展示室（沼津市）\n時間：両日10:00〜15:00\n料金：入場無料\n予約・参加条件：公式案内をご確認ください\n出典：沼津市民文化センター（沼津市振興公社）（2026年12月9日確認）\n開催状況は、出発前に出典の最新情報をご確認ください。",
+      "image_url": "",
+      "fee": "入場無料",
+      "organizer": "",
+      "parking_info": "公式案内をご確認ください",
+      "target_age": "公式案内をご確認ください",
+      "is_free_parking": 0,
+      "is_stroller_ok": 0,
+      "is_rainy_ok": 0,
+      "category_scene": "ファミリー向け"
+    }
+  },
+  {
+    "checked_on": "2026-12-09",
+    "source_url": "https://www.city.ito.shizuoka.jp/gyosei/soshikikarasagasu/shogaigakushuka/bunka_supotsu/1/orangebeachmarathon1/2027orangebeachmarathon_1/14683.html",
+    "record": {
+      "item_type": "event",
+      "title": "第61回伊東オレンジビーチマラソン2027",
+      "date_str": "2027年1月17日",
+      "location": "伊東市観光会館周辺・国道135号バイパス",
+      "city": "伊東市",
+      "address": "静岡県伊東市",
+      "lat": 0.0,
+      "lng": 0.0,
+      "google_maps_url": "https://maps.google.com/?q=%E4%BC%8A%E6%9D%B1%E5%B8%82%20%E4%BC%8A%E6%9D%B1%E5%B8%82%E8%A6%B3%E5%85%89%E4%BC%9A%E9%A4%A8%E5%91%A8%E8%BE%BA%E3%83%BB%E5%9B%BD%E9%81%93135%E5%8F%B7%E3%83%90%E3%82%A4%E3%83%91%E3%82%B9%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E4%BC%8A%E6%9D%B1%E5%B8%82",
+      "official_url": "https://www.city.ito.shizuoka.jp/gyosei/soshikikarasagasu/shogaigakushuka/bunka_supotsu/1/orangebeachmarathon1/2027orangebeachmarathon_1/14683.html",
+      "tags": "伊東市,イベント",
+      "summary": "伊東市の伊東市観光会館周辺・国道135号バイパスで開催予定です。",
+      "description": "日程：2027年1月17日\n会場：伊東市観光会館周辺・国道135号バイパス（伊東市）\n時間：公式案内をご確認ください\n料金：公式案内をご確認ください\n予約・参加条件：伊東市が案内した申込期間は2026年11月9日まで。\n出典：伊東市の大会募集情報（2026年12月9日確認）\n開催状況は、出発前に出典の最新情報をご確認ください。",
+      "image_url": "https://images.unsplash.com/photo-1578637387939-43c525550085?auto=format&fit=crop&w=800&q=80",
+      "fee": "公式案内をご確認ください",
+      "organizer": "出典をご確認ください",
+      "parking_info": "公式案内をご確認ください",
+      "target_age": "公式案内をご確認ください",
+      "is_free_parking": 0,
+      "is_stroller_ok": 0,
+      "is_rainy_ok": 0,
+      "category_scene": "一般"
+    }
   }
 ]
