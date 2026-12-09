@@ -4,9 +4,13 @@ import datetime as dt
 import json
 from pathlib import Path
 import re
+import sys
 import unicodedata
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from event_availability import normalize_schedule
 
 CITY_NAMES = frozenset("""
 静岡市 浜松市 沼津市 熱海市 三島市 富士宮市 伊東市 島田市 富士市 磐田市 焼津市
@@ -58,7 +62,7 @@ def key_text(text):
 def normalize(row, today):
     if not isinstance(row, dict):
         raise ValueError("候補はオブジェクトで指定")
-    if set(row) - set(REQUIRED + OPTIONAL):
+    if set(row) - set(REQUIRED + OPTIONAL + ('schedule',)):
         raise ValueError("未対応の項目（元記事の本文や画像は入力しない）")
     out = {k: field(row, k, 1500 if k == "source_url" else 220)
            for k in REQUIRED + OPTIONAL}
@@ -81,6 +85,11 @@ def normalize(row, today):
         raise ValueError("出典の確認日が未来、または確認から7日超")
     if not safe_source(out["source_url"]):
         raise ValueError("出典は公式の詳細ページのHTTPS URLを指定")
+    if "schedule" in row:
+        try:
+            out["schedule"] = normalize_schedule(row["schedule"], out["start_date"], out["end_date"])
+        except ValueError as err:
+            raise ValueError(f"休館日の入力を確認：{err}") from err
     for k in OPTIONAL:
         if any(word in out[k] for word in HOLD_STATUS):
             raise ValueError("中止・延期・休止に関する情報を要確認")
@@ -109,6 +118,7 @@ def make_draft(facts):
     ])
     return {
         "facts": facts,
+        **({"review_schedule": facts["schedule"]} if "schedule" in facts else {}),
         "manual_change": {"action": "add", "fields": {
             "title": facts["title"], "city": facts["city"], "location": facts["venue"],
             "date_str": dates, "official_url": facts["source_url"],
@@ -146,7 +156,8 @@ def prepare(records, today):
             continue
         comparable = ("venue", "start_date", "end_date", *OPTIONAL)
         if any(tuple(key_text(f[k]) for k in comparable) !=
-               tuple(key_text(first[k]) for k in comparable) for _, f in group[1:]):
+               tuple(key_text(first[k]) for k in comparable) or f.get("schedule") != first.get("schedule")
+               for _, f in group[1:]):
             held.extend({"row": i, "reason": "同じ候補の会場・日程・参加条件が不一致"}
                         for i, _ in group)
         else:

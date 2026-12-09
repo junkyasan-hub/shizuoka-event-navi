@@ -7,11 +7,25 @@
     "end_date": "2026-12-13",
     "source_url": "https://www.city.shizuoka.lg.jp/s9635/s013783.html",
     "source_name": "静岡市公式イベント情報",
-    "time_note": "9:00〜16:30。開館日は公式カレンダーをご確認ください。",
+    "time_note": "9:00〜16:30。月曜休館（10月12日・11月23日は開館）。10月13日・11月4日・11月24日も休館。",
     "fee": "一般420円（その他の区分は公式案内へ）",
     "booking": "",
     "checked_on": "2026-12-09",
-    "status": "scheduled"
+    "status": "scheduled",
+    "schedule": {
+      "closed_weekdays": [
+        1
+      ],
+      "closed_dates": [
+        "2026-10-13",
+        "2026-11-04",
+        "2026-11-24"
+      ],
+      "open_dates": [
+        "2026-10-12",
+        "2026-11-23"
+      ]
+    }
   },
   {
     "title": "「エドワード・ゴーリー 秘密のメッセージ」展",
@@ -25,7 +39,22 @@
     "fee": "当日一般1,500円（他の区分は公式案内へ）",
     "booking": "",
     "checked_on": "2026-12-09",
-    "status": "scheduled"
+    "status": "scheduled",
+    "schedule": {
+      "closed_weekdays": [
+        1
+      ],
+      "closed_dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "open_dates": [
+        "2027-01-11"
+      ]
+    }
   },
   {
     "title": "ぬまかるクラフト展2026 ～ふゆいろの出会い～",

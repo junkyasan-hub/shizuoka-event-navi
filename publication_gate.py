@@ -71,6 +71,9 @@ def approved_rows(conn, rows, today=None):
             continue
         row['verified_on'] = review['checked_on']
         row['verification_source'] = review['source_url']
+        # Only attach schedule metadata from the same current, matching review.
+        if 'schedule' in review and row.get('item_type') == 'event':
+            row['verified_schedule'] = review['schedule']
         result.append(row)
     return result
 

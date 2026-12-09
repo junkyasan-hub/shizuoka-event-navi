@@ -3,6 +3,7 @@ import os
 import datetime
 import json
 from jinja2 import Environment, FileSystemLoader
+from event_availability import open_periods
 
 DB_PATH = "events.db"
 TEMPLATES_DIR = "templates"
@@ -128,6 +129,13 @@ def enrich_item(item):
     start_iso, end_iso = parse_event_dates(item["date_str"], item.get("item_type", "event"))
     item["start_iso"] = start_iso
     item["end_iso"] = end_iso
+    if item.get("item_type") == "event" and "verified_schedule" in item:
+        try:
+            item["open_periods"] = open_periods(item["verified_schedule"], start_iso, end_iso)
+        except ValueError:
+            # Do not present invalid schedule data as an open day.
+            item["open_periods"] = []
+            print(f"[WARN] Invalid verified schedule for event {item['id']}: omitted from date filters")
 
     is_ended, status_label = parse_event_status(item["date_str"], item.get("item_type", "event"), end_iso)
     item["is_ended"] = is_ended
@@ -192,11 +200,11 @@ def extract_calendar_events(items):
         end_iso = item.get('end_iso')
         if not start_iso or start_iso == '1970-01-01':
             continue
-        # FullCalendar treats end dates as exclusive, including all-day events.
-        end_iso = (datetime.date.fromisoformat(end_iso or start_iso)
-                   + datetime.timedelta(days=1)).isoformat()
-
-        if start_iso:
+        intervals = item.get('open_periods', [[start_iso, end_iso or start_iso]])
+        for period_start, period_end in intervals:
+            # Calendar exports use an exclusive end, including all-day events.
+            exclusive_end = (datetime.date.fromisoformat(period_end)
+                             + datetime.timedelta(days=1)).isoformat()
             color = "#0284c7"
             if item.get("item_type") == "spot":
                 color = "#059669"
@@ -206,9 +214,10 @@ def extract_calendar_events(items):
                 color = "#64748b"
 
             cal_evt = {
-                "id": str(item["id"]),
+                "id": (f"{item['id']}:{period_start}" if "open_periods" in item else str(item["id"])),
                 "title": ("🔒 " if item.get("is_ended") else "") + item["title"],
-                "start": start_iso,
+                "start": period_start,
+                "end": exclusive_end,
                 "backgroundColor": color,
                 "borderColor": color,
                 "extendedProps": {
@@ -228,8 +237,6 @@ def extract_calendar_events(items):
                     "city": item["city"]
                 }
             }
-            if end_iso:
-                cal_evt["end"] = end_iso
             calendar_events.append(cal_evt)
 
     return (json.dumps(calendar_events, ensure_ascii=False)
