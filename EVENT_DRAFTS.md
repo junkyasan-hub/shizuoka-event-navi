@@ -22,3 +22,14 @@ python scripts/collect_shizuoka_review_candidates.py --out /tmp/shizuoka-event-c
 ```
 
 レポートの `candidates` を確認表に移して、公式詳細ページと突き合わせます。初期状態はすべて `needs_review`、確認日は空欄なので、そのままでは下書きにもなりません。確認できた項目だけ補い、確認日と `scheduled` を設定します。収集時の保留は `source_holds` で確認。失敗した場合も本番DBと公開ページは変わりません。沼津・伊東など、他地域は確認表から先に試せます。地域別の自動収集先は、利用条件と取得動作を確かめたものから個別に追加します。
+
+## 試験収集：沼津と伊東
+
+公式観光一覧から、候補の抽出だけを行います。既定は詳細3件、最大5件、自治体・会場での日程確認が前提です。`needs_review` のままでは下書きになりません。沼津の観光一覧だけでは掲載候補が出ない日があるため、その場合は主催者・会場（例：沼津市民文化センター）の告知を個別に確認します。複数開催日の総合ページや、年がない日付は保留。本文・写真は取得結果に保存しません。
+
+```sh
+python scripts/collect_east_review_candidates.py --source numazu --out /tmp/numazu-review.json
+python scripts/collect_east_review_candidates.py --source ito --out /tmp/ito-review.json
+```
+
+取得制限、リダイレクト、サイト構造の変更が出たら無理に取得を続けません。定時実行や本番データはこの試験の対象外です。

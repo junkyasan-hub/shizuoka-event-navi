@@ -1,0 +1,58 @@
+[
+  {
+    "title": "街角に息づく芹沢デザイン",
+    "city": "静岡市",
+    "venue": "静岡市立芹沢銈介美術館",
+    "start_date": "2026-10-10",
+    "end_date": "2026-12-13",
+    "source_url": "https://www.city.shizuoka.lg.jp/s9635/s013783.html",
+    "source_name": "静岡市公式イベント情報",
+    "time_note": "9:00〜16:30。開館日は公式カレンダーをご確認ください。",
+    "fee": "一般420円（その他の区分は公式案内へ）",
+    "booking": "",
+    "checked_on": "2026-12-09",
+    "status": "scheduled"
+  },
+  {
+    "title": "「エドワード・ゴーリー 秘密のメッセージ」展",
+    "city": "静岡市",
+    "venue": "静岡市美術館（葵タワー3階）",
+    "start_date": "2026-11-28",
+    "end_date": "2027-01-11",
+    "source_url": "https://shizubi.jp/exhibition/20261128_edwardgorey/261128_01.php",
+    "source_name": "静岡市美術館",
+    "time_note": "10:00〜19:00（展示室への入場は18:30まで）。月曜と12月28日〜1月1日は休館。1月11日は開館。",
+    "fee": "当日一般1,500円（他の区分は公式案内へ）",
+    "booking": "",
+    "checked_on": "2026-12-09",
+    "status": "scheduled"
+  },
+  {
+    "title": "ぬまかるクラフト展2026 ～ふゆいろの出会い～",
+    "city": "沼津市",
+    "venue": "沼津市民文化センター 展示室",
+    "start_date": "2026-12-12",
+    "end_date": "2026-12-13",
+    "source_url": "https://www.numazu-kousya.jp/culture/cultural_project/cultural_project.html",
+    "source_name": "沼津市民文化センター（沼津市振興公社）",
+    "time_note": "両日10:00〜15:00",
+    "fee": "入場無料",
+    "booking": "",
+    "checked_on": "2026-12-09",
+    "status": "scheduled"
+  },
+  {
+    "title": "第61回伊東オレンジビーチマラソン2027",
+    "city": "伊東市",
+    "venue": "伊東市観光会館周辺・国道135号バイパス",
+    "start_date": "2027-01-17",
+    "end_date": "2027-01-17",
+    "source_url": "https://www.city.ito.shizuoka.jp/gyosei/soshikikarasagasu/shogaigakushuka/bunka_supotsu/1/orangebeachmarathon1/2027orangebeachmarathon_1/14683.html",
+    "source_name": "伊東市の大会募集情報",
+    "time_note": "",
+    "fee": "",
+    "booking": "伊東市が案内した申込期間は2026年11月9日まで。",
+    "checked_on": "2026-12-09",
+    "status": "scheduled"
+  }
+]
