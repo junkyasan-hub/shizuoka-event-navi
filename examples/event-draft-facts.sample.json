@@ -1,0 +1,16 @@
+[
+  {
+    "title": "下書き作成の見本（架空）",
+    "city": "静岡市",
+    "venue": "試験会場",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-19",
+    "source_url": "https://example.org/events/19",
+    "source_name": "主催者（架空）",
+    "checked_on": "2026-12-09",
+    "status": "scheduled",
+    "time_note": "10:00〜12:00",
+    "fee": "",
+    "booking": ""
+  }
+]
