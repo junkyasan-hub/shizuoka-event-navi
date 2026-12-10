@@ -30,10 +30,10 @@ python import_gourmet.py --backup /path/to/new-backup.db
 
 追加したPythonファイル・JSON・テンプレートとワークフローをGitHubのmainへ反映した後、
 Actionsの「Publish Checked Restaurants」から「Run workflow」を実行する。
-最新のリポジトリDBへ重複を避けて3件を追加し、HTML生成、DBとHTMLの保存、既存のHTTPS配信（失敗時FTP）の順に実行する。
+最新のリポジトリDBへ重複を避けて3件を追加し、HTML生成、DBとHTMLの保存、暗号化されたFTPS配信の順に実行する。
 バックアップはActionsの成果物として30日間保存する。
-既存の配信スクリプトとサーバー側deploy.phpを使うため、その接続設定が必要。
-`WEB_DEPLOY_SECRET`をSecretsへ登録している場合は使用し、未登録時の動作は既存スクリプトに従う。
+配信は当サイトの公開フォルダだけにアクセスできる専用サブFTPアカウントを使用する。
+GitHub Actions の Repository secrets に `EVENT_FTPS_HOST`、`EVENT_FTPS_USER`、`EVENT_FTPS_PASSWORD` を設定する。接続できない場合、平文FTPでは配信しない。詳細は [安全な配信手順](DEPLOYMENT.md)。
 
 毎日の自動更新にも同じ取り込みを追加済み。毎日の処理は確認済みJSONの再取り込みであり、店舗ページの再取得ではない。
 この環境では公開ホストが通信許可リストにないため、実配信と公開後の表示確認は未実施。

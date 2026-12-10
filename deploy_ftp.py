@@ -1,133 +1,167 @@
-import os
-import sys
-import socket
-import traceback
+"""Publish generated static pages over explicit FTPS; no unencrypted fallback."""
 import ftplib
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import ssl
+import sys
+import uuid
 
-# Set global socket timeout to 15 seconds so NO socket (control or passive data socket) ever hangs!
-socket.setdefaulttimeout(15)
+MANIFEST = "event-deploy-sha256.json"
+EVENT = re.compile(r"[0-9]+\.html")
+HOST = re.compile(r"sv[0-9]+\.star\.ne\.jp", re.IGNORECASE)
 
-def log(msg):
-    print(msg, flush=True)
 
-def get_env_var(name):
-    return os.environ.get(name, "").strip()
+def release_files(dist):
+    names = ["index.html", "manual-editor.html"]
+    events = dist / "events"
+    if dist.is_symlink() or events.is_symlink() or not events.is_dir():
+        raise ValueError("Missing generated events directory")
+    for path in sorted(events.iterdir()):
+        if path.is_symlink() or not path.is_file() or not EVENT.fullmatch(path.name):
+            raise ValueError("Unexpected generated event path")
+        names.append(f"events/{path.name}")
+    if len(names) == 2:
+        raise ValueError("No generated event pages")
+    pages = {}
+    for name in names:
+        path = dist / name
+        if path.is_symlink() or not path.is_file():
+            raise ValueError("Missing generated static page")
+        content = path.read_bytes()
+        if not content.lstrip().lower().startswith(b"<!doctype html"):
+            raise ValueError("Expected a non-empty generated HTML page")
+        pages[name] = content
+    return pages
 
-def connect_ftp(host, user, passwd):
-    log(f"\n--- Testing host: '{host}' ---")
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def remote_manifest(ftp):
+    data = bytearray()
+
+    def receive(chunk):
+        if len(data) + len(chunk) > 1024 * 1024:
+            raise ValueError("Remote deployment manifest exceeds size limit")
+        data.extend(chunk)
     try:
-        ip = socket.gethostbyname(host)
-        log(f"Resolved {host} -> {ip}")
-    except Exception as e:
-        log(f"DNS resolution failed for {host}: {e}")
-        return None
-    
-    # 1. Try FTPS (Explicit TLS over port 21)
-    log(f"1. Attempting FTPS (Explicit TLS) to {host}:21 (timeout=15s)...")
+        ftp.retrbinary(f"RETR {MANIFEST}", receive)
+    except ftplib.error_perm as exc:
+        if str(exc).startswith("550"):
+            return {}
+        raise
     try:
-        ftps = ftplib.FTP_TLS()
-        ftps.connect(host, 21, timeout=15)
-        ftps.login(user, passwd)
-        ftps.prot_p()  # Encrypt data channel
-        ftps.set_pasv(True)
-        log(f"SUCCESS: Connected to {host} via FTPS!")
-        return ftps
-    except Exception as e:
-        log(f"FTPS failed for {host}: {e}")
+        parsed = json.loads(data)
+    except (ValueError, UnicodeError):
+        return {}
+    return parsed if isinstance(parsed, dict) else {}
 
-    # 2. Try Standard FTP (Plain text over port 21)
-    log(f"2. Attempting Plain FTP to {host}:21 (timeout=15s)...")
+
+def deploy(ftp, pages):
+    hashes = {name: digest(content) for name, content in pages.items()}
+    old = remote_manifest(ftp)
+    changed = [name for name in pages if old.get(name) != hashes[name]]
+    if not changed:
+        print("Generated pages already match the last successful release.")
+        return
+    # Upload and read back every changed file before replacing public files.
+    # Publish detail pages before the index. Never delete old public URLs.
+    suffix = uuid.uuid4().hex
+    staged = {}
     try:
-        ftp = ftplib.FTP()
-        ftp.connect(host, 21, timeout=15)
-        ftp.login(user, passwd)
-        ftp.set_pasv(True)
-        log(f"SUCCESS: Connected to {host} via Plain FTP!")
-        return ftp
-    except Exception as e:
-        log(f"Plain FTP failed for {host}: {e}")
-        return None
-
-def ensure_remote_dir(ftp, remote_dir):
-    parts = [p for p in remote_dir.strip("/").split("/") if p]
-    current = ""
-    for part in parts:
-        current += "/" + part
-        try:
-            ftp.cwd(current)
-        except ftplib.error_perm:
+        for final in sorted(changed, key=lambda name: (name == "index.html", name)):
+            temp = f"{final}.upload-{suffix}"
+            staged[final] = temp
+            ftp.storbinary(f"STOR {temp}", io.BytesIO(pages[final]))
+            seen = hashlib.sha256()
+            ftp.retrbinary(f"RETR {temp}", seen.update)
+            if seen.hexdigest() != hashes[final]:
+                raise ValueError("Staged page failed byte verification")
+        # Invalidate the former manifest before replacing any page. If a rename
+        # fails mid-release the next run must not trust the old release state.
+        if old:
+            ftp.delete(MANIFEST)
+        for final, temp in staged.items():
+            ftp.rename(temp, final)
+        staged.clear()
+        mtemp = f"{MANIFEST}.upload-{suffix}"
+        staged[MANIFEST] = mtemp
+        ftp.storbinary(f"STOR {mtemp}", io.BytesIO(json.dumps(hashes, sort_keys=True).encode()))
+        ftp.rename(mtemp, MANIFEST)
+        print(f"Published and verified {len(changed)} changed static pages.")
+    finally:
+        for temp in staged.values():
             try:
-                log(f"Creating directory: {current}")
-                ftp.mkd(current)
-                ftp.cwd(current)
-            except Exception as e:
-                log(f"Warning: Could not create/cd {current}: {e}")
+                ftp.delete(temp)
+            except (ftplib.Error, OSError):
+                pass
 
-def upload_dir(ftp, local_dir, remote_dir):
-    ensure_remote_dir(ftp, remote_dir)
-    target_base = "/" + remote_dir.strip("/")
-
-    file_count = 0
-    for root, dirs, files in os.walk(local_dir):
-        rel_path = os.path.relpath(root, local_dir)
-        if rel_path == ".":
-            current_remote = target_base
-        else:
-            current_remote = target_base + "/" + rel_path.replace("\\", "/")
-        
-        ensure_remote_dir(ftp, current_remote)
-
-        for f in files:
-            local_file_path = os.path.join(root, f)
-            log(f"Uploading [{file_count+1}]: {rel_path}/{f} -> {current_remote}/{f}")
-            with open(local_file_path, "rb") as fp:
-                ftp.storbinary(f"STOR {f}", fp)
-            file_count += 1
-    log(f"Uploaded total {file_count} files.")
 
 def main():
-    raw_server = get_env_var("FTP_SERVER").replace("https://", "").replace("http://", "").replace("ftp://", "").strip("/")
-    user = get_env_var("FTP_USERNAME")
-    passwd = get_env_var("FTP_PASSWORD")
-    remote_dir = get_env_var("FTP_REMOTE_DIR") or "/very-good.biz/public_html/event.very-good.biz"
-    local_dir = "./dist"
-
-    log(f"Starting FTP deployment to remote_dir: {remote_dir}")
-    log(f"Configured FTP_SERVER secret: '{raw_server}'")
-    log(f"Configured FTP_USERNAME secret: '{user}'")
-
-    if not raw_server or not user or not passwd:
-        log("[ERROR] Missing required secrets: FTP_SERVER, FTP_USERNAME, or FTP_PASSWORD.")
-        sys.exit(1)
-
-    hosts_to_try = []
-    if raw_server:
-        hosts_to_try.append(raw_server)
-    
-    # Common StarServer FTP host patterns
-    star_server_host = "ss462060.stars.ne.jp"
-    if star_server_host not in hosts_to_try:
-        hosts_to_try.append(star_server_host)
-
-    ftp = None
-    for host in hosts_to_try:
-        ftp = connect_ftp(host, user, passwd)
-        if ftp:
-            break
-
-    if not ftp:
-        log("\n[ERROR] All FTP/FTPS connection attempts timed out or failed.")
-        sys.exit(1)
-
+    host = os.environ.get("EVENT_FTPS_HOST", "").strip()
+    user = os.environ.get("EVENT_FTPS_USER", "").strip()
+    password = os.environ.get("EVENT_FTPS_PASSWORD", "")
+    if not HOST.fullmatch(host) or not user or not password:
+        print("Configure the site-specific EVENT_FTPS_HOST, EVENT_FTPS_USER and EVENT_FTPS_PASSWORD secrets.", file=sys.stderr)
+        return 1
+    phase = "static-page validation"
     try:
-        log(f"\nStarting file upload from '{local_dir}'...")
-        upload_dir(ftp, local_dir, remote_dir)
-        ftp.quit()
-        log("\n[SUCCESS] Deployment completed successfully!")
-    except Exception as e:
-        log(f"\n[ERROR] Failed during upload: {e}")
-        traceback.print_exc()
-        sys.exit(1)
+        pages = release_files(Path("dist"))
+        context = ssl.create_default_context()
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
+        phase = "authenticated, encrypted connection"
+        with ftplib.FTP_TLS(context=context, timeout=15) as ftp:
+            ftp.connect(host, 21)
+            ftp.login(user, password)
+            ftp.prot_p()
+            ftp.set_pasv(True)
+            # This dedicated account is scoped to the site's document root.
+            # The existing events directory must be visible before any upload.
+            ftp.cwd("/")
+            ftp.cwd("events")
+            ftp.cwd("/")
+            # Reject a differently scoped account even when it also has events/.
+            found = bytearray()
+            def inspect_index(chunk):
+                if len(found) + len(chunk) > 4 * 1024 * 1024:
+                    raise ValueError("Existing index is unexpectedly large")
+                found.extend(chunk)
+            ftp.retrbinary("RETR index.html", inspect_index)
+            if "静岡お出かけナビ".encode() not in found:
+                raise ValueError("Existing index does not identify the target site")
+            phase = "static-page upload and verification"
+            if sys.argv[1:] == ["--check-connection"]:
+                marker = "ftps-check-" + uuid.uuid4().hex
+                renamed = marker + ".verified"
+                try:
+                    ftp.storbinary(f"STOR {marker}", io.BytesIO(b"FTPS deployment check"))
+                    received = bytearray()
+                    ftp.retrbinary(f"RETR {marker}", received.extend)
+                    if received != b"FTPS deployment check":
+                        raise ValueError("Connection check failed byte verification")
+                    ftp.rename(marker, renamed)
+                    ftp.delete(renamed)
+                finally:
+                    for temporary in (marker, renamed):
+                        try:
+                            ftp.delete(temporary)
+                        except (ftplib.Error, OSError):
+                            pass
+                print("FTPS write, readback and rename verified. Public pages unchanged.")
+            elif not sys.argv[1:]:
+                deploy(ftp, pages)
+            else:
+                raise ValueError("Unknown deployment option")
+    except (ftplib.Error, OSError, ValueError) as exc:
+        print(f"Deployment did not finish during {phase} ({type(exc).__name__}).", file=sys.stderr)
+        return 1
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

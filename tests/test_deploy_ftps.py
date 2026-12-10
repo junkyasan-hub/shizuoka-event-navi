@@ -1,0 +1,64 @@
+import ftplib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from deploy_ftp import MANIFEST, deploy, digest, release_files
+
+
+class FakeFTPS:
+    def __init__(self, state=None, corrupt=False):
+        self.files = dict(state or {})
+        self.corrupt = corrupt
+        self.moves = []
+
+    def retrbinary(self, cmd, callback):
+        name = cmd[5:]
+        if name not in self.files:
+            raise ftplib.error_perm("550 File unavailable")
+        callback(self.files[name])
+
+    def storbinary(self, cmd, stream):
+        name = cmd[5:]
+        data = stream.read()
+        self.files[name] = b"corrupt" if self.corrupt else data
+
+    def rename(self, src, dest):
+        self.files[dest] = self.files.pop(src)
+        self.moves.append(dest)
+
+    def delete(self, name):
+        if name not in self.files:
+            raise ftplib.error_perm("550 File unavailable")
+        del self.files[name]
+
+
+class DeploymentTest(unittest.TestCase):
+    def test_publication_order_manifest_and_unchanged(self):
+        pages = {"index.html": b"index", "events/10.html": b"detail"}
+        ftp = FakeFTPS({"existing.txt": b"untouched"})
+        deploy(ftp, pages)
+        self.assertEqual(ftp.moves, ["events/10.html", "index.html", MANIFEST])
+        self.assertEqual(json.loads(ftp.files[MANIFEST]), {k: digest(v) for k, v in pages.items()})
+        self.assertEqual(ftp.files["existing.txt"], b"untouched")
+        ftp.moves.clear()
+        deploy(ftp, pages)
+        self.assertFalse(ftp.moves)
+
+    def test_failed_verification_never_replaces_public_page(self):
+        ftp = FakeFTPS({"index.html": b"old"}, corrupt=True)
+        with self.assertRaises(ValueError):
+            deploy(ftp, {"index.html": b"new"})
+        self.assertEqual(ftp.files, {"index.html": b"old"})
+
+    def test_narrow_static_path_allowlist(self):
+        with tempfile.TemporaryDirectory() as d:
+            dist = Path(d)
+            (dist / "events").mkdir()
+            for name in ("index.html", "manual-editor.html", "events/10.html", "unrelated.php"):
+                (dist / name).write_text("<!DOCTYPE html>")
+            self.assertEqual(set(release_files(dist)), {"index.html", "manual-editor.html", "events/10.html"})
+            (dist / "events" / "other.php").write_text("<?php")
+            with self.assertRaises(ValueError):
+                release_files(dist)
