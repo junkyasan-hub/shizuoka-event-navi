@@ -23,7 +23,7 @@ permissions:
 jobs:
   update-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
 
     steps:
       - name: Checkout Repository
@@ -62,29 +62,25 @@ jobs:
           python publication_gate.py --backup "$RUNNER_TEMP/publication-review-backup.db"
           python generate_site.py
 
-      - name: Deploy to StarServer via HTTPS Web Deploy (with FTP fallback)
-        env:
-          WEB_DEPLOY_URL: https://event.very-good.biz/deploy.php
-          WEB_DEPLOY_SECRET: ShizuokaEventNavi2026SecretKey
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_REMOTE_DIR: /very-good.biz/public_html/event.very-good.biz
-        run: |
-          python deploy_web.py || python deploy_ftp.py
-
       - name: Commit & Push Updated DB and Site back to GitHub Repository
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add events.db dist/
-          if ! git diff --quiet || ! git diff --staged --quiet; then
-            git commit -m "Auto: Daily updated events database and static site" || true
-            git pull --rebase origin main || true
-            git push origin main || echo "Push rejected or no remote changes to push"
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto: Daily updated events database and static site"
+            git pull --rebase origin main
+            git push origin main
           else
             echo "No changes in events.db or dist/ to commit."
           fi
+
+      - name: Publish static pages to StarServer via FTPS
+        env:
+          EVENT_FTPS_HOST: ${{ secrets.EVENT_FTPS_HOST }}
+          EVENT_FTPS_USER: ${{ secrets.EVENT_FTPS_USER }}
+          EVENT_FTPS_PASSWORD: ${{ secrets.EVENT_FTPS_PASSWORD }}
+        run: python deploy_ftp.py
 
       - name: Save collection report
         if: always()
