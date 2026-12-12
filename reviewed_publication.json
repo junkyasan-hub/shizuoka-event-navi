@@ -381,5 +381,61 @@
       "is_rainy_ok": 0,
       "category_scene": "一般"
     }
+  },
+  {
+    "checked_on": "2026-12-13",
+    "source_url": "https://www.city.mishima.shizuoka.jp/site/rakujyuen/37931.html",
+    "record": {
+      "item_type": "event",
+      "title": "anmmer marche（アンマーマルシェ）",
+      "date_str": "2026年12月19日 10:00〜15:30",
+      "location": "楽寿園 ステージ周辺",
+      "city": "三島市",
+      "address": "静岡県三島市一番町19-3",
+      "lat": 0.0,
+      "lng": 0.0,
+      "google_maps_url": "https://maps.google.com/?q=%E4%B8%89%E5%B3%B6%E5%B8%82%20%E6%A5%BD%E5%AF%BF%E5%9C%92%20%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E5%91%A8%E8%BE%BA%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E4%B8%89%E5%B3%B6%E5%B8%82%E4%B8%80%E7%95%AA%E7%94%BA19-3",
+      "official_url": "https://www.city.mishima.shizuoka.jp/site/rakujyuen/37931.html",
+      "tags": "マルシェ,楽寿園",
+      "summary": "ハンドメイド雑貨の販売やキッチンカー、屋台などが出店するマルシェです。",
+      "description": "ハンドメイド雑貨の販売やキッチンカー、屋台などが出店するマルシェです。出店や内容の変更は公式案内をご確認ください。",
+      "image_url": "",
+      "fee": "通常入園料：一般300円（中学生以下無料）",
+      "organizer": "アンマーマルシェ",
+      "parking_info": "近隣駐車場あり",
+      "target_age": "全年齢",
+      "is_free_parking": 0,
+      "is_stroller_ok": 0,
+      "is_rainy_ok": 0,
+      "category_scene": "ファミリー向け"
+    }
+  },
+  {
+    "checked_on": "2026-12-13",
+    "source_url": "https://www.city.mishima.shizuoka.jp/site/rakujyuen/37932.html",
+    "record": {
+      "item_type": "event",
+      "title": "白なまいにち11",
+      "date_str": "2026年12月20日 10:00〜15:30",
+      "location": "楽寿園 イベントステージ周辺",
+      "city": "三島市",
+      "address": "静岡県三島市一番町19-3",
+      "lat": 0.0,
+      "lng": 0.0,
+      "google_maps_url": "https://maps.google.com/?q=%E4%B8%89%E5%B3%B6%E5%B8%82%20%E6%A5%BD%E5%AF%BF%E5%9C%92%20%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E5%91%A8%E8%BE%BA%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E4%B8%89%E5%B3%B6%E5%B8%82%E4%B8%80%E7%95%AA%E7%94%BA19-3",
+      "official_url": "https://www.city.mishima.shizuoka.jp/site/rakujyuen/37932.html",
+      "tags": "マルシェ,楽寿園",
+      "summary": "白をテーマに、雑貨やフード、お菓子、飲み物が並ぶマルシェです。",
+      "description": "白をテーマに、雑貨やフード、お菓子、飲み物が並ぶマルシェです。出店や内容の変更は公式案内をご確認ください。",
+      "image_url": "",
+      "fee": "通常入園料：一般300円（中学生以下無料）",
+      "organizer": "小粋なイベント屋さんnicoli",
+      "parking_info": "近隣駐車場あり",
+      "target_age": "全年齢",
+      "is_free_parking": 0,
+      "is_stroller_ok": 0,
+      "is_rainy_ok": 0,
+      "category_scene": "ファミリー向け"
+    }
   }
 ]
