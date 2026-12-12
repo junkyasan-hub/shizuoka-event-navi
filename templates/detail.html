@@ -5,7 +5,8 @@
 
 {% block og_title %}{% if event.is_ended %}[終了] {% endif %}{{ event.title }}{% endblock %}
 {% block og_description %}{{ event.summary }}{% endblock %}
-{% block og_image %}{{ event.image_url }}{% endblock %}
+{% block og_image %}{% if event.hero_illustration %}https://event.very-good.biz/{{ event.hero_illustration }}{% else %}{{ event.image_url }}{% endif %}{% endblock %}
+{% block twitter_image %}{% if event.hero_illustration %}https://event.very-good.biz/{{ event.hero_illustration }}{% else %}{{ super() }}{% endif %}{% endblock %}
 
 {% block head %}
 <!-- Leaflet CSS for Map -->
@@ -55,7 +56,7 @@
             
             <!-- Hero Image Banner -->
             <div class="relative rounded-3xl overflow-hidden shadow-lg bg-slate-100 aspect-video md:aspect-[16/9]">
-                <img src="{{ event.image_url }}" alt="{{ '案内用イラスト（現地写真ではありません）' if event.image_is_placeholder else event.title }}" class="w-full h-full object-cover {% if event.is_ended %} grayscale-[30%] {% endif %}">
+                <img src="{{ base_url ~ event.hero_illustration if event.hero_illustration else event.image_url }}" alt="{{ '案内用イラスト（現地写真ではありません）' if event.image_is_placeholder else event.title }}" class="w-full h-full object-cover {% if event.is_ended %} grayscale-[30%] {% endif %}">
                 <div class="absolute top-4 left-4 flex gap-2">
                     {% if event.item_type == "gourmet" %}<span class="px-3.5 py-1.5 bg-amber-600 text-white rounded-xl">常設飲食店</span>
                     {% elif event.is_ended %}
@@ -71,7 +72,8 @@
                     <span class="px-3.5 py-1.5 bg-slate-900/80 backdrop-blur-md text-white text-xs sm:text-sm font-semibold rounded-xl shadow">
                         📍 {{ event.city }}
                     </span>
-                </div>
+                </div>{% if event.hero_illustration %}
+                <span class="absolute bottom-3 right-3 rounded-md bg-slate-900/90 px-2.5 py-1 text-xs font-medium text-white">画像はイメージです</span>{% endif %}
             </div>
 
             <!-- Header Info -->
