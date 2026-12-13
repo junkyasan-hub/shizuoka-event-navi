@@ -4,6 +4,7 @@ import datetime
 import json
 from jinja2 import Environment, FileSystemLoader
 from event_availability import open_periods
+from event_illustrations import genre_asset
 
 DB_PATH = "events.db"
 TEMPLATES_DIR = "templates"
@@ -146,15 +147,9 @@ def enrich_item(item):
         item["image_url"] = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Crect width='640' height='360' fill='%23e9f1e9'/%3E%3Cpath d='M160 270L280 110L400 270Z' fill='%23b6cec0'/%3E%3Ccircle cx='440' cy='110' r='32' fill='%23dbc99c'/%3E%3C/svg%3E"
         item["image_is_placeholder"] = True
 
-    # Pilot: only these two reviewed markets, and only when no usable photo exists.
-    # Presentation only: do not change the record or its publication fingerprint.
-    if (item.get("image_is_placeholder") and item.get("item_type") == "event"
-        and item.get("city") == "三島市"
-        and item.get("official_url") in {
-            "https://www.city.mishima.shizuoka.jp/site/rakujyuen/37931.html",
-            "https://www.city.mishima.shizuoka.jp/site/rakujyuen/37932.html",
-        }):
-        item["hero_illustration"] = "genre-marche.webp"
+    # Rendering only: leave event records and their publication fingerprints untouched.
+    if item.get("image_is_placeholder"):
+        item["hero_illustration"] = genre_asset(item.get("title"), item.get("tags"))
 
     if not item.get("official_url") or "example.com" in item.get("official_url", ""):
         item["official_url"] = CITY_OFFICIAL_MAP.get(item["city"], "https://www.pref.shizuoka.jp/")

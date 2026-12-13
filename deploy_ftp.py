@@ -11,7 +11,9 @@ import sys
 import uuid
 
 MANIFEST = "event-deploy-sha256.json"
-ILLUSTRATION = "genre-marche.webp"
+from event_illustrations import GENRES
+
+ILLUSTRATIONS = tuple(f"genre-{genre}.webp" for genre in GENRES)
 EVENT = re.compile(r"[0-9]+\.html")
 HOST = re.compile(r"sv[0-9]+\.star\.ne\.jp", re.IGNORECASE)
 
@@ -27,16 +29,17 @@ def release_files(dist):
         names.append(f"events/{path.name}")
     if len(names) == 2:
         raise ValueError("No generated event pages")
-    asset = dist / ILLUSTRATION
-    if asset.exists() or asset.is_symlink():
-        names.insert(0, ILLUSTRATION)
+    for illustration in ILLUSTRATIONS:
+        asset = dist / illustration
+        if asset.exists() or asset.is_symlink():
+            names.insert(0, illustration)
     pages = {}
     for name in names:
         path = dist / name
         if path.is_symlink() or not path.is_file():
             raise ValueError("Missing generated static page")
         content = path.read_bytes()
-        if name == ILLUSTRATION:
+        if name in ILLUSTRATIONS:
             if not (len(content) > 16 and content[:4] == b"RIFF" and content[8:12] == b"WEBP"):
                 raise ValueError("Expected a non-empty WebP illustration")
         elif not content.lstrip().lower().startswith(b"<!doctype html"):
@@ -81,7 +84,7 @@ def deploy(ftp, pages):
     suffix = uuid.uuid4().hex
     staged = {}
     try:
-        for final in sorted(changed, key=lambda name: (name != ILLUSTRATION, name == "index.html", name)):
+        for final in sorted(changed, key=lambda name: (name not in ILLUSTRATIONS, name == "index.html", name)):
             temp = f"{final}.upload-{suffix}"
             staged[final] = temp
             ftp.storbinary(f"STOR {temp}", io.BytesIO(pages[final]))
