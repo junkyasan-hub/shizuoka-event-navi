@@ -160,7 +160,7 @@ class Publisher:
                     print("batch progress", len(results), "/", len(pairs), flush=True)
         return results
 
-    def run(self):
+    def run(self, resume_from=None):
         with self.connection() as ftp:
             baseline = get(ftp, "index.html")
             if baseline != http("", self.tag):
@@ -183,11 +183,24 @@ class Publisher:
                 if http(asset, self.tag) != content:
                     raise ValueError("Public asset bytes differ")
             print("All illustration assets available over HTTPS", flush=True)
-        pairs = list(entries.items())
-        # Calibrated low concurrency with a reused encrypted connection per worker.
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            work = [pool.submit(self.group, pairs[i::4], baseline) for i in range(4)]
-            results = [item for future in work for item in future.result()]
+        failed_before = None
+        if resume_from:
+            previous = json.loads(resume_from.read_text(encoding="utf-8"))
+            failed_before = set(previous["failed"])
+            if not failed_before <= entries.keys():
+                raise ValueError("Prior retry targets no longer match the current list")
+        pairs = [(name, title) for name, title in entries.items()
+                 if failed_before is None or name in failed_before]
+        print("Target pages for this run:", len(pairs), flush=True)
+        # Rotate connections before the server resets a long-running FTPS session.
+        batches = [pairs[i:i+15] for i in range(0, len(pairs), 15)]
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            work = [pool.submit(self.group, batch, baseline) for batch in batches]
+            results = []
+            for n, future in enumerate(work, 1):
+                results.extend(future.result())
+                if n % 3 == 0 or n == len(work):
+                    print("Verified FTPS processing:", len(results), "/", len(pairs), flush=True)
         breakdown = Counter(value for _, value in results)
         # One public HTTPS sample per used illustration, plus an unchanged index.
         verified = []
@@ -213,6 +226,7 @@ def main():
     p.add_argument("--backup", type=Path)
     p.add_argument("--local-only", action="store_true")
     p.add_argument("--scoped", action="store_true")
+    p.add_argument("--resume-from", type=Path)
     args = p.parse_args()
     if args.local_only:
         root = Path("dist")
@@ -231,7 +245,7 @@ def main():
         p.error("--backup is required for live deployment")
     args.backup.mkdir(parents=True, exist_ok=False)
     try:
-        return Publisher(args.backup, args.scoped).run()
+        return Publisher(args.backup, args.scoped).run(args.resume_from)
     except (ValueError, KeyError, ftplib.Error, OSError) as e:
         # Avoid printing external FTPS replies, which may contain account details.
         msg = str(e) if type(e) is ValueError else type(e).__name__
