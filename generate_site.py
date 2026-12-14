@@ -33,6 +33,7 @@ CITY_OFFICIAL_MAP = {
 }
 
 import re
+import unicodedata
 
 def parse_event_dates(date_str, item_type='event'):
     if item_type in ('spot', 'gourmet') or '通年' in date_str or '常設' in date_str:
@@ -64,22 +65,46 @@ def parse_event_status(date_str, item_type='event', end_iso='2099-12-31'):
     
     return False, "開催予定"
 
+_FEE_NUMBER = r"(?:[0-9]{1,3}(?:[,.][0-9]{3})+|[0-9]+)"
+_FEE_AMOUNT = re.compile(
+    rf"(?:¥\s*(?P<prefix>{_FEE_NUMBER})|(?:(?P<low>{_FEE_NUMBER})\s*[~〜～–-]\s*)?(?P<suffix>{_FEE_NUMBER})\s*円)"
+)
+_FEE_NON_ADMISSION = re.compile(
+    r"(?:ポール|パドル|道具|用具|機材|衣装)?レンタル|貸し出し|貸出|駐車(?:場|料金|料|代)|"
+    r"材料(?:費|代)|傷害保険(?:料|代)|保険(?:料|代)|飲食(?:費|代)|交通(?:費|代)|手数料|"
+    r"(?:別途|追加|当日券)?\s*[+＋]\s*[0-9]"
+)
+_FEE_REQUIRED_EXTRA = re.compile(
+    r"(?:別途|加えて|\+)[、,:\s]*(?:常設展(?:の)?|施設(?:の)?)?(?:入場|入園|入館|観覧|参加|受講)料(?:が)?(?:必要|別途)?"
+    rf"|(?:入場|入園|入館|観覧|参加|受講)料(?:[\s:]*{_FEE_NUMBER}\s*円)?(?:が)?\s*(?:別途|必要)"
+)
+_FEE_LIMITED_FREE = re.compile(
+    r"(?:未就学児|幼児|子ども|こども|子供|[小中高](?:学)?生|学生|[0-9]+歳|障がい者|障害(?:者|手帳)|会員|対象者|付き添い|保護者|見学者)"
+    r"[^。]{0,28}無料"
+)
+
+
 def parse_fee(fee_str):
-    """Return representative fee in yen: minimum paid amount, 0 if free only, None if unknown."""
+    """Return the base event fee (lowest listed paid tier), or None if unclear."""
     if not fee_str:
         return None
-    text = str(fee_str).translate(str.maketrans("０１２３４５６７８９，", "0123456789,"))
-    amounts = []
-    for m in re.finditer(r'(?:¥|￥)\s*([0-9][0-9,]*)|([0-9][0-9,]*)\s*円', text):
-        value = int((m.group(1) or m.group(2)).replace(',', ''))
-        amounts.append(value)
-    paid = [a for a in amounts if a > 0]
+    text = unicodedata.normalize("NFKC", str(fee_str)).strip()
+    if _FEE_REQUIRED_EXTRA.search(text):
+        # The combined cost cannot safely be inferred from separate rate tables.
+        return None
+    extra = _FEE_NON_ADMISSION.search(text)
+    base = text[:extra.start()] if extra else text
+    amounts = [
+        int((m["prefix"] or m["low"] or m["suffix"]).replace(",", "").replace(".", ""))
+        for m in _FEE_AMOUNT.finditer(base)
+    ]
+    paid = [amount for amount in amounts if amount > 0]
     if paid:
         return min(paid)
-    if amounts or '無料' in text:
+    explicit_free = re.search(r"(?:入場|入園|入館|参加|観覧|受講)(?:料)?(?:は|[:：]|\s)*無料", base)
+    if explicit_free or ((amounts or "無料" in base) and not _FEE_LIMITED_FREE.search(base)):
         return 0
     return None
-
 
 SHIZUOKA_SMART_IMAGES = {
     "fuji": "https://images.unsplash.com/photo-1578637387939-43c525550085?auto=format&fit=crop&w=800&q=80",

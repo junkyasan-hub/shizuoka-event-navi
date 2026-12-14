@@ -1,24 +1,10 @@
-import ast
-import re
 import unittest
-from pathlib import Path
 
-
-def load_parse_fee():
-    source = Path(__file__).resolve().parent.parent.joinpath("generate_site.py").read_text(encoding="utf-8")
-    tree = ast.parse(source)
-    for node in tree.body:
-        if isinstance(node, ast.FunctionDef) and node.name == "parse_fee":
-            namespace = {"re": re}
-            exec(compile(ast.Module(body=[node], type_ignores=[]), "generate_site.py", "exec"), namespace)
-            return namespace["parse_fee"]
-    raise AssertionError("parse_fee not found")
+from generate_site import parse_fee
 
 
 class ParseFeeTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.parse_fee = staticmethod(load_parse_fee())
+    parse_fee = staticmethod(parse_fee)
 
     def test_amounts(self):
         cases = [
@@ -27,7 +13,13 @@ class ParseFeeTest(unittest.TestCase):
             ("中学生以下無料 一般1,000円", 1000),
             ("¥1,500", 1500),
             ("￥ 800", 800),
-            ("300円 ポールレンタル別途200円", 200),
+            ("300円 ポールレンタル別途200円", 300),
+            ("3600円 材料費3,500円+保険料100円", 3600),
+            ("1,100円 当日現金払い パドル無料レンタルあり", 1100),
+            ("通常入園料：一般300円（中学生以下無料）", 300),
+            ("観覧料 大人1.100円、高校生550円", 550),
+            ("300〜500円", 300),
+            ("大人600円、小学生500円", 500),
             ("５００円", 500),
         ]
         for fee, expected in cases:
@@ -41,6 +33,14 @@ class ParseFeeTest(unittest.TestCase):
         self.assertIsNone(self.parse_fee("入園料が必要です"))
         self.assertIsNone(self.parse_fee(""))
         self.assertIsNone(self.parse_fee(None))
+        self.assertEqual(self.parse_fee("入場無料（駐車場500円）"), 0)
+        self.assertIsNone(self.parse_fee("中学生以下無料"))
+        self.assertIsNone(self.parse_fee("駐車料金500円"))
+        self.assertIsNone(self.parse_fee("レンタル無料"))
+        self.assertIsNone(self.parse_fee("参加費600円＋入園料300円"))
+        self.assertIsNone(self.parse_fee("入場無料（入園料300円が別途必要）"))
+        self.assertIsNone(self.parse_fee("受講料500円 ※別途入園料が必要"))
+        self.assertIsNone(self.parse_fee("200円 別途、常設展入場料が必要【常設展入場料】大人600円"))
 
 
 if __name__ == "__main__":

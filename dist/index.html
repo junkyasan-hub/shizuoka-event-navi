@@ -105,7 +105,7 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <section class="guide-search" aria-label="お出かけ情報を探す">
 <div class="guide-searchbox"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" aria-label="キーワード検索" placeholder="例：紅葉、伊東、美術館"><button type="button" id="clearSearch" aria-label="検索文字を消す">×</button></div>
 <div class="guide-options"><label class="guide-field">エリア<select id="citySelect"><option value="all">すべてのエリア</option><option>三島市</option><option>伊東市</option><option>沼津市</option><option>浜松市</option><option>静岡市</option></select></label><label class="guide-field">探したいもの<select id="typeSelect"><option value="all">イベント・グルメすべて</option><option value="event">イベント</option><option value="gourmet">飲食店・グルメ</option><option value="spot">観光スポット</option></select></label><label class="guide-field">金額<select id="feeSelect"><option value="all">すべての金額</option><option value="0">無料</option><option value="500">500円まで</option><option value="1000">1,000円まで</option><option value="3000">3,000円まで</option><option value="5000">5,000円まで</option><option value="over5000">5,001円以上</option></select></label></div>
-<div class="guide-fee-note"><label><input id="includeUnknownFee" type="checkbox" checked>料金不明も含める</label><span>金額を指定すると、料金情報のあるイベントのみに絞られます（グルメ・スポットは対象外）。</span></div>
+<div class="guide-fee-note"><label><input id="includeUnknownFee" type="checkbox">料金不明のイベントも含める</label><span>金額指定はイベントのみ。複数料金がある場合は最も安い有料料金が目安です。駐車・レンタルなどの別料金は含みません。</span></div>
 <div class="guide-presets" aria-label="開催日"><button type="button" class="guide-chip" data-preset="all" aria-pressed="true">すべての日程</button><button type="button" class="guide-chip" data-preset="today" aria-pressed="false">今日</button><button type="button" class="guide-chip" data-preset="weekend" aria-pressed="false">今週末</button><button type="button" class="guide-chip" data-preset="week" aria-pressed="false">7日以内</button></div>
 <details class="guide-extra"><summary>日付指定・その他の条件</summary><div class="guide-options"><label class="guide-field">開始日<input type="date" id="startDate"></label><label class="guide-field">終了日<input type="date" id="endDate"></label></div><label><input id="showEnded" type="checkbox">終了したイベントも表示する</label><p>日付の絞り込みでは、確認済みの休館日を除外します。飲食店の営業日や最新情報は詳細・出典をご確認ください。</p><button type="button" id="resetFilters">条件をすべてクリア</button></details>
 </section>
@@ -266,7 +266,7 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1123.html" aria-label="休日検診(子宮頸がん検診、乳がん検診、浜松市国保特定健診)の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="ウィンターイルミネーション 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2026-10-30" data-end="2027-02-28" data-ended="0" data-fee="500">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="ウィンターイルミネーション 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2026-10-30" data-end="2027-02-28" data-ended="0">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1131.html">ウィンターイルミネーション</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2026年10月30日〜2027年2月28日</dd></div><div><dt>場所</dt><dd>浜松市フルーツパーク時之栖</dd></div><div><dt>料金</dt><dd>噴水ショー+入園料 大人1,800円・中高生1,500円・小学生1,200円、3歳~未就学児500円</dd></div></dl>
@@ -378,14 +378,14 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1246.html" aria-label="ロウソクゴケでクリスマスキャンドル作りの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="ワークショップ「宇宙センサリーボトル」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2026-12-08" data-end="2026-12-20" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="ワークショップ「宇宙センサリーボトル」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2026-12-08" data-end="2026-12-20" data-ended="0">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1252.html">ワークショップ「宇宙センサリーボトル」</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2026年12月8日〜2026年12月20日</dd></div><div><dt>場所</dt><dd>浜松科学館</dd></div><div><dt>料金</dt><dd>200円 別途、常設展入場料が必要【常設展入場料】大人600円、高校生300円、中学生以下、70歳以上 無料</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1252.html" aria-label="ワークショップ「宇宙センサリーボトル」の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="プラネタリウム「星降るクリスマス」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2026-11-01" data-end="2026-12-25" data-ended="0" data-fee="100">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="プラネタリウム「星降るクリスマス」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2026-11-01" data-end="2026-12-25" data-ended="0" data-fee="550">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1254.html">プラネタリウム「星降るクリスマス」</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2026年11月1日〜2026年12月25日</dd></div><div><dt>場所</dt><dd>浜松科学館</dd></div><div><dt>料金</dt><dd>【常設展入場料+プラネタリウム1回分観覧料】大人1.100円 中人550円 中学生以下・70歳以上 無料</dd></div></dl>
@@ -959,28 +959,28 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1358.html" aria-label="みどり~な職員から学ぶ門松作り実技講座の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="季節のプリザーブドフラワーアレンジメント講座 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2026-12-22" data-end="2026-12-22" data-ended="0" data-fee="100">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="季節のプリザーブドフラワーアレンジメント講座 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2026-12-22" data-end="2026-12-22" data-ended="0" data-fee="3600">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1359.html">季節のプリザーブドフラワーアレンジメント講座</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2026年12月22日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>3600円 材料費3,500円+保険料100円</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1359.html" aria-label="季節のプリザーブドフラワーアレンジメント講座の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2026-12-17" data-end="2026-12-17" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2026-12-17" data-end="2026-12-17" data-ended="0" data-fee="300">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1362.html">みどりと花を愉しむノルディック・ウォーク</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2026年12月17日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>300円 ポールレンタル別途200円</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1362.html" aria-label="みどりと花を愉しむノルディック・ウォークの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2026-12-21" data-end="2026-12-21" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2026-12-21" data-end="2026-12-21" data-ended="0" data-fee="300">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1363.html">みどりと花を愉しむノルディック・ウォーク</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2026年12月21日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>300円 ポールレンタル別途200円</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1363.html" aria-label="みどりと花を愉しむノルディック・ウォークの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2026-12-24" data-end="2026-12-24" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2026-12-24" data-end="2026-12-24" data-ended="0" data-fee="300">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1364.html">みどりと花を愉しむノルディック・ウォーク</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2026年12月24日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>300円 ポールレンタル別途200円</dd></div></dl>
@@ -1169,7 +1169,7 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1428.html" aria-label="新春茶会の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="夜の科学館 浜松市 浜松科学館 浜松市オープンデータ" data-start="2026-12-26" data-end="2026-12-26" data-ended="0" data-fee="100">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="夜の科学館 浜松市 浜松科学館 浜松市オープンデータ" data-start="2026-12-26" data-end="2026-12-26" data-ended="0" data-fee="550">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1429.html">夜の科学館</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2026年12月26日</dd></div><div><dt>場所</dt><dd>浜松科学館</dd></div><div><dt>料金</dt><dd>【常設展入場料+プラネタリウム1回分観覧料】大人1.100円、高校生550円、70歳以上 無料</dd></div></dl>
@@ -1197,14 +1197,14 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1432.html" aria-label="冬の企画展「みんなで熱中!ものづくり2026 ~遠くへ飛ばそう!手づくりロケット~」の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="キッズプラネタリウム「きらきら☆こんやのおほしさま」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2026-12-01" data-end="2027-01-31" data-ended="0" data-fee="100">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="キッズプラネタリウム「きらきら☆こんやのおほしさま」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2026-12-01" data-end="2027-01-31" data-ended="0" data-fee="550">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1433.html">キッズプラネタリウム「きらきら☆こんやのおほしさま」</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2026年12月1日〜2027年1月31日</dd></div><div><dt>場所</dt><dd>浜松科学館</dd></div><div><dt>料金</dt><dd>【常設展入場料+プラネタリウム1回分観覧料】大人1.100円 中人550円 中学生以下・70歳以上 無料</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1433.html" aria-label="キッズプラネタリウム「きらきら☆こんやのおほしさま」の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="プラネタリウム「まわる星と、かわる季節」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2026-12-26" data-end="2027-02-28" data-ended="0" data-fee="100">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="プラネタリウム「まわる星と、かわる季節」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2026-12-26" data-end="2027-02-28" data-ended="0" data-fee="550">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1434.html">プラネタリウム「まわる星と、かわる季節」</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2026年12月26日〜2027年2月28日</dd></div><div><dt>場所</dt><dd>浜松科学館</dd></div><div><dt>料金</dt><dd>【常設展入場料+プラネタリウム1回分観覧料】大人1.100円 中人550円 中学生以下・70歳以上 無料</dd></div></dl>
@@ -1575,7 +1575,7 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1487.html" aria-label="浜松・磐田・湖西就職フェアの開催の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="いちご狩り30分間食べ放題 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2027-01-01" data-end="2027-05-30" data-ended="0" data-fee="800">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="いちご狩り30分間食べ放題 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2027-01-01" data-end="2027-05-30" data-ended="0">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1488.html">いちご狩り30分間食べ放題</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年1月1日〜2027年5月30日</dd></div><div><dt>場所</dt><dd>浜松市フルーツパーク時之栖</dd></div><div><dt>料金</dt><dd>大人1300円~3000円 小学生1000円~2500円 幼児800円~2000円 ※別途入園料が必要</dd></div></dl>
@@ -1589,21 +1589,21 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1489.html" aria-label="イルミネーション with 大型犬の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="ナイトバブルショー 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2026-12-19" data-end="2026-12-19" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="ナイトバブルショー 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2026-12-19" data-end="2026-12-19" data-ended="0">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1490.html">ナイトバブルショー</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2026年12月19日</dd></div><div><dt>場所</dt><dd>浜松市フルーツパーク時之栖</dd></div><div><dt>料金</dt><dd>大人600円 小学生300円 未就学児無料 ※当日券は+200円 ※別途入園料が必要</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1490.html" aria-label="ナイトバブルショーの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="フルーツパークで凧をあげよう! 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2027-01-02" data-end="2027-01-03" data-ended="0" data-fee="500">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="フルーツパークで凧をあげよう! 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2027-01-02" data-end="2027-01-03" data-ended="0">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1491.html">フルーツパークで凧をあげよう!</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年1月2日〜2027年1月3日</dd></div><div><dt>場所</dt><dd>浜松市フルーツパーク時之栖</dd></div><div><dt>料金</dt><dd>3歳以上500円 ※別途入園料が必要</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1491.html" aria-label="フルーツパークで凧をあげよう!の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="ゴールキーパークリニック 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2027-01-24" data-end="2027-01-24" data-ended="0" data-fee="500">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="ゴールキーパークリニック 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2027-01-24" data-end="2027-01-24" data-ended="0">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1492.html">ゴールキーパークリニック</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年1月24日</dd></div><div><dt>場所</dt><dd>浜松市フルーツパーク時之栖</dd></div><div><dt>料金</dt><dd>受講料500円※別途入園料が必要</dd></div></dl>
@@ -1631,42 +1631,42 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1495.html" aria-label="バラ農家から学ぶバラ管理講座【冬の管理】の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="季節のプリザーブドフラワーアレンジメント講座 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-01-26" data-end="2027-01-26" data-ended="0" data-fee="100">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="季節のプリザーブドフラワーアレンジメント講座 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-01-26" data-end="2027-01-26" data-ended="0" data-fee="3600">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1496.html">季節のプリザーブドフラワーアレンジメント講座</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年1月26日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>3600円 材料費3,500円+保険料100円</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1496.html" aria-label="季節のプリザーブドフラワーアレンジメント講座の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-01-07" data-end="2027-01-07" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-01-07" data-end="2027-01-07" data-ended="0" data-fee="300">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1497.html">みどりと花を愉しむノルディック・ウォーク</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年1月7日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>300円 ポールレンタル別途200円</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1497.html" aria-label="みどりと花を愉しむノルディック・ウォークの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-01-14" data-end="2027-01-14" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-01-14" data-end="2027-01-14" data-ended="0" data-fee="300">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1498.html">みどりと花を愉しむノルディック・ウォーク</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年1月14日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>300円 ポールレンタル別途200円</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1498.html" aria-label="みどりと花を愉しむノルディック・ウォークの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-01-18" data-end="2027-01-18" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-01-18" data-end="2027-01-18" data-ended="0" data-fee="300">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1499.html">みどりと花を愉しむノルディック・ウォーク</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年1月18日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>300円 ポールレンタル別途200円</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1499.html" aria-label="みどりと花を愉しむノルディック・ウォークの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-01-21" data-end="2027-01-21" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-01-21" data-end="2027-01-21" data-ended="0" data-fee="300">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1500.html">みどりと花を愉しむノルディック・ウォーク</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年1月21日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>300円 ポールレンタル別途200円</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1500.html" aria-label="みどりと花を愉しむノルディック・ウォークの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-01-28" data-end="2027-01-28" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-01-28" data-end="2027-01-28" data-ended="0" data-fee="300">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1501.html">みどりと花を愉しむノルディック・ウォーク</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年1月28日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>300円 ポールレンタル別途200円</dd></div></dl>
@@ -2107,21 +2107,21 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1563.html" aria-label="特別展「筏問屋 田代家と天竜川」の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="ナイトバブルショー 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2026-12-26" data-end="2026-12-26" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="ナイトバブルショー 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2026-12-26" data-end="2026-12-26" data-ended="0">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1566.html">ナイトバブルショー</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2026年12月26日</dd></div><div><dt>場所</dt><dd>浜松市フルーツパーク時之栖</dd></div><div><dt>料金</dt><dd>大人600円 小学生300円 未就学児無料 ※当日券は+200円 ※別途入園料が必要</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1566.html" aria-label="ナイトバブルショーの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="ワークショップ「空気でふわふわパラシュート」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2026-12-22" data-end="2027-01-11" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="ワークショップ「空気でふわふわパラシュート」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2026-12-22" data-end="2027-01-11" data-ended="0">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1567.html">ワークショップ「空気でふわふわパラシュート」</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2026年12月22日〜2027年1月11日</dd></div><div><dt>場所</dt><dd>浜松科学館</dd></div><div><dt>料金</dt><dd>200円 別途、常設展入場料が必要【常設展入場料】大人600円、高校生300円、中学生以下、70歳以上 無料</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1567.html" aria-label="ワークショップ「空気でふわふわパラシュート」の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="触感ラボ:植物たちの「ひっつき」ナノ・テクノロジー 浜松市 浜松科学館 浜松市オープンデータ" data-start="2026-12-19" data-end="2027-01-06" data-ended="0" data-fee="300">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="触感ラボ:植物たちの「ひっつき」ナノ・テクノロジー 浜松市 浜松科学館 浜松市オープンデータ" data-start="2026-12-19" data-end="2027-01-06" data-ended="0">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1568.html">触感ラボ:植物たちの「ひっつき」ナノ・テクノロジー</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2026年12月19日〜2027年1月6日</dd></div><div><dt>場所</dt><dd>浜松科学館</dd></div><div><dt>料金</dt><dd>常設展入場料が必要【常設展入場料】大人600円、高校生300円、中学生以下、70歳以上 無料</dd></div></dl>
@@ -2261,14 +2261,14 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1588.html" aria-label="明和電機ナンセンス発想法の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="夜の科学館 浜松市 浜松科学館 浜松市オープンデータ" data-start="2027-01-23" data-end="2027-01-23" data-ended="0" data-fee="100">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="夜の科学館 浜松市 浜松科学館 浜松市オープンデータ" data-start="2027-01-23" data-end="2027-01-23" data-ended="0" data-fee="550">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1589.html">夜の科学館</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年1月23日</dd></div><div><dt>場所</dt><dd>浜松科学館</dd></div><div><dt>料金</dt><dd>【常設展入場料+プラネタリウム1回分観覧料】大人1.100円、高校生550円、70歳以上 無料</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1589.html" aria-label="夜の科学館の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="Jam9が科学館にやってくる! 浜松市 浜松科学館 浜松市オープンデータ" data-start="2027-01-16" data-end="2027-01-16" data-ended="0" data-fee="300">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="Jam9が科学館にやってくる! 浜松市 浜松科学館 浜松市オープンデータ" data-start="2027-01-16" data-end="2027-01-16" data-ended="0">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1590.html">Jam9が科学館にやってくる!</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年1月16日</dd></div><div><dt>場所</dt><dd>浜松科学館</dd></div><div><dt>料金</dt><dd>0円 別途、常設展入場料が必要【常設展入場料】大人600円、高校生300円、中学生以下、70歳以上 無料</dd></div></dl>
@@ -2296,21 +2296,21 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1593.html" aria-label="浜松サイエンスショーフェスティバル2027の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="ワークショップ「化石探し体験!」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2027-01-13" data-end="2027-01-24" data-ended="0" data-fee="300">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="ワークショップ「化石探し体験!」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2027-01-13" data-end="2027-01-24" data-ended="0">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1594.html">ワークショップ「化石探し体験!」</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年1月13日〜2027年1月24日</dd></div><div><dt>場所</dt><dd>浜松科学館</dd></div><div><dt>料金</dt><dd>300円 別途、常設展入場料が必要【常設展入場料】大人600円、高校生300円、中学生以下、70歳以上 無料</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1594.html" aria-label="ワークショップ「化石探し体験!」の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="ワークショップ「スパイラルウィンドチャイム」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2027-01-26" data-end="2027-02-07" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="ワークショップ「スパイラルウィンドチャイム」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2027-01-26" data-end="2027-02-07" data-ended="0">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1595.html">ワークショップ「スパイラルウィンドチャイム」</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年1月26日〜2027年2月7日</dd></div><div><dt>場所</dt><dd>浜松科学館</dd></div><div><dt>料金</dt><dd>200円 別途、常設展入場料が必要【常設展入場料】大人600円、高校生300円、中学生以下、70歳以上 無料</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1595.html" aria-label="ワークショップ「スパイラルウィンドチャイム」の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="ちょこっと体験「カプラ?であそぼう!」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2027-01-16" data-end="2027-01-24" data-ended="0" data-fee="300">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="ちょこっと体験「カプラ?であそぼう!」 浜松市 浜松科学館 浜松市オープンデータ" data-start="2027-01-16" data-end="2027-01-24" data-ended="0">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1596.html">ちょこっと体験「カプラ?であそぼう!」</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年1月16日〜2027年1月24日</dd></div><div><dt>場所</dt><dd>浜松科学館</dd></div><div><dt>料金</dt><dd>0円 別途、常設展入場料が必要【常設展入場料】大人600円、高校生300円、中学生以下、70歳以上 無料</dd></div></dl>
@@ -2555,7 +2555,7 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1630.html" aria-label="いちごサミットの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="ゴールキーパークリニック 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2027-02-21" data-end="2027-02-21" data-ended="0" data-fee="500">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="ゴールキーパークリニック 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2027-02-21" data-end="2027-02-21" data-ended="0">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1631.html">ゴールキーパークリニック</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年2月21日</dd></div><div><dt>場所</dt><dd>浜松市フルーツパーク時之栖</dd></div><div><dt>料金</dt><dd>受講料500円※別途入園料が必要</dd></div></dl>
@@ -2590,7 +2590,7 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1635.html" aria-label="押し花で季節のカレンダーづくりの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="季節のプリザーブドフラワーアレンジメント講座 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-02-23" data-end="2027-02-23" data-ended="0" data-fee="100">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="季節のプリザーブドフラワーアレンジメント講座 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-02-23" data-end="2027-02-23" data-ended="0" data-fee="3600">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1636.html">季節のプリザーブドフラワーアレンジメント講座</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年2月23日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>3600円 材料費3,500円+保険料100円</dd></div></dl>
@@ -2604,35 +2604,35 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1637.html" aria-label="庭園管理講座 (病害虫防除) 初級者コースの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-02-01" data-end="2027-02-01" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-02-01" data-end="2027-02-01" data-ended="0" data-fee="300">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1638.html">みどりと花を愉しむノルディック・ウォーク</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年2月1日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>300円 ポールレンタル別途200円</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1638.html" aria-label="みどりと花を愉しむノルディック・ウォークの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-02-04" data-end="2027-02-04" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-02-04" data-end="2027-02-04" data-ended="0" data-fee="300">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1639.html">みどりと花を愉しむノルディック・ウォーク</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年2月4日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>300円 ポールレンタル別途200円</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1639.html" aria-label="みどりと花を愉しむノルディック・ウォークの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-02-11" data-end="2027-02-11" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-02-11" data-end="2027-02-11" data-ended="0" data-fee="300">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1640.html">みどりと花を愉しむノルディック・ウォーク</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年2月11日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>300円 ポールレンタル別途200円</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1640.html" aria-label="みどりと花を愉しむノルディック・ウォークの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-02-15" data-end="2027-02-15" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-02-15" data-end="2027-02-15" data-ended="0" data-fee="300">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1641.html">みどりと花を愉しむノルディック・ウォーク</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年2月15日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>300円 ポールレンタル別途200円</dd></div></dl>
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1641.html" aria-label="みどりと花を愉しむノルディック・ウォークの詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-02-25" data-end="2027-02-25" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="みどりと花を愉しむノルディック・ウォーク 浜松市 浜松市緑化推進センター(みどり~な) 浜松市オープンデータ" data-start="2027-02-25" data-end="2027-02-25" data-ended="0" data-fee="300">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1642.html">みどりと花を愉しむノルディック・ウォーク</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2027年2月25日</dd></div><div><dt>場所</dt><dd>浜松市緑化推進センター(みどり~な)</dd></div><div><dt>料金</dt><dd>300円 ポールレンタル別途200円</dd></div></dl>
@@ -2975,7 +2975,7 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 <div class="guide-cardbottom"><span class="guide-verified">出典確認 2026-12-14</span><a class="guide-detail" href="events/1690.html" aria-label="はままつ北フェス2027の詳細">詳細を見る <span aria-hidden="true">→</span></a></div>
 </article>
 
-<article class="guide-card" data-type="event" data-city="浜松市" data-search="ナイトバブルショー 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2026-12-26" data-end="2026-12-26" data-ended="0" data-fee="200">
+<article class="guide-card" data-type="event" data-city="浜松市" data-search="ナイトバブルショー 浜松市 浜松市フルーツパーク時之栖 浜松市オープンデータ" data-start="2026-12-26" data-end="2026-12-26" data-ended="0">
 <div class="guide-cardtop"><span class="guide-kind">イベント</span><span>浜松市</span></div>
 <h3><a href="events/1693.html">ナイトバブルショー</a></h3>
 <dl class="guide-facts"><div><dt>日程</dt><dd>2026年12月26日</dd></div><div><dt>場所</dt><dd>浜松市フルーツパーク時之栖</dd></div><div><dt>料金</dt><dd>大人600円 小学生300円 未就学児無料 ※当日券は+200円 ※別途入園料が必要</dd></div></dl>
@@ -3110,7 +3110,7 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
   byId('resultCount').textContent=count>limit?`${count}件中 ${limit}件を表示`:`${count}件`;
   byId('emptyState').hidden=count!==0;byId('loadMore').hidden=count<=limit;
  }
- function reset(){byId('searchInput').value='';byId('citySelect').value='all';byId('typeSelect').value='all';byId('feeSelect').value='all';byId('includeUnknownFee').checked=true;byId('startDate').value='';byId('endDate').value='';byId('showEnded').checked=false;presets.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset==='all')));update();}
+ function reset(){byId('searchInput').value='';byId('citySelect').value='all';byId('typeSelect').value='all';byId('feeSelect').value='all';byId('includeUnknownFee').checked=false;byId('startDate').value='';byId('endDate').value='';byId('showEnded').checked=false;presets.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset==='all')));update();}
  presets.forEach(b=>b.addEventListener('click',()=>{const kind=b.dataset.preset;let start='',end='';if(kind==='today'){start=end=iso(today);}if(kind==='week'){start=iso(today);end=iso(plus(today,6));}if(kind==='weekend'){const sat=plus(today,today.getDay()===0?-1:(6-today.getDay()+7)%7);start=iso(sat);end=iso(plus(sat,1));}byId('startDate').value=start;byId('endDate').value=end;presets.forEach(p=>p.setAttribute('aria-pressed',String(p===b)));update();}));
  for(const id of ['searchInput','citySelect','typeSelect','feeSelect','includeUnknownFee','showEnded'])byId(id).addEventListener(id==='searchInput'?'input':'change',()=>update());
  for(const id of ['startDate','endDate'])byId(id).addEventListener('change',()=>{presets.forEach(p=>p.setAttribute('aria-pressed','false'));update();});
