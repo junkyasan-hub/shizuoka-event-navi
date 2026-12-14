@@ -64,6 +64,23 @@ def parse_event_status(date_str, item_type='event', end_iso='2099-12-31'):
     
     return False, "開催予定"
 
+def parse_fee(fee_str):
+    """Return representative fee in yen: minimum paid amount, 0 if free only, None if unknown."""
+    if not fee_str:
+        return None
+    text = str(fee_str).translate(str.maketrans("０１２３４５６７８９，", "0123456789,"))
+    amounts = []
+    for m in re.finditer(r'(?:¥|￥)\s*([0-9][0-9,]*)|([0-9][0-9,]*)\s*円', text):
+        value = int((m.group(1) or m.group(2)).replace(',', ''))
+        amounts.append(value)
+    paid = [a for a in amounts if a > 0]
+    if paid:
+        return min(paid)
+    if amounts or '無料' in text:
+        return 0
+    return None
+
+
 SHIZUOKA_SMART_IMAGES = {
     "fuji": "https://images.unsplash.com/photo-1578637387939-43c525550085?auto=format&fit=crop&w=800&q=80",
     "hanabi": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80",
@@ -141,6 +158,7 @@ def enrich_item(item):
     is_ended, status_label = parse_event_status(item["date_str"], item.get("item_type", "event"), end_iso)
     item["is_ended"] = is_ended
     item["status_label"] = status_label
+    item["fee_value"] = parse_fee(item.get("fee")) if item.get("item_type") == "event" else None
     
     # A neutral graphic must not imply that unrelated stock imagery depicts the venue.
     if not item.get("image_url") or "unsplash.com" in item.get("image_url", ""):
