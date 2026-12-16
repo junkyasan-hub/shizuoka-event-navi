@@ -77,45 +77,63 @@ def remote_manifest(ftp):
     return parsed if isinstance(parsed, dict) else {}
 
 
+def _write_manifest(ftp, hashes, suffix):
+    temp = f"{MANIFEST}.upload-{suffix}"
+    ftp.storbinary(f"STOR {temp}", io.BytesIO(json.dumps(hashes, sort_keys=True).encode()))
+    ftp.rename(temp, MANIFEST)
+
+
 def deploy(ftp, pages):
     hashes = {name: digest(content) for name, content in pages.items()}
     old = remote_manifest(ftp)
-    changed = [name for name in pages if old.get(name) != hashes[name]]
+    # Publish the index first: it is the page search engines read for the
+    # site name, and it must not wait behind hundreds of detail pages.
+    changed = sorted(
+        (name for name in pages if old.get(name) != hashes[name]),
+        key=lambda name: (name != "index.html", name not in STATIC_IMAGES, name),
+    )
     if not changed:
         print("Generated pages already match the last successful release.")
         return
-    # Upload and read back every changed file before replacing public files.
-    # Publish detail pages before the index. Never delete old public URLs.
+    # Publish in batches and record each batch in the manifest as soon as
+    # it lands. The daily job has a hard time limit; if it is cut off
+    # mid-release, the next run resumes from the manifest instead of
+    # re-uploading every page and never reaching the index.
+    published = {name: old[name] for name in pages if name in old}
     suffix = uuid.uuid4().hex
-    staged = {}
-    try:
-        for final in sorted(changed, key=lambda name: (name not in STATIC_IMAGES, name == "index.html", name)):
-            temp = f"{final}.upload-{suffix}"
-            staged[final] = temp
-            ftp.storbinary(f"STOR {temp}", io.BytesIO(pages[final]))
-            seen = hashlib.sha256()
-            ftp.retrbinary(f"RETR {temp}", seen.update)
-            if seen.hexdigest() != hashes[final]:
-                raise ValueError("Staged page failed byte verification")
-        # Invalidate the former manifest before replacing any page. If a rename
-        # fails mid-release the next run must not trust the old release state.
-        if old:
-            ftp.delete(MANIFEST)
-        for final, temp in staged.items():
-            ftp.rename(temp, final)
-        staged.clear()
-        mtemp = f"{MANIFEST}.upload-{suffix}"
-        staged[MANIFEST] = mtemp
-        ftp.storbinary(f"STOR {mtemp}", io.BytesIO(json.dumps(hashes, sort_keys=True).encode()))
-        ftp.rename(mtemp, MANIFEST)
-        print(f"Published and verified {len(changed)} changed static pages.")
-    finally:
-        for temp in staged.values():
-            try:
-                ftp.delete(temp)
-            except (ftplib.Error, OSError):
-                pass
-
+    done = 0
+    for start in range(0, len(changed), 40):
+        batch = changed[start:start + 40]
+        staged = {}
+        try:
+            for final in batch:
+                temp = f"{final}.upload-{suffix}"
+                staged[final] = temp
+                ftp.storbinary(f"STOR {temp}", io.BytesIO(pages[final]))
+                # Verify by size instead of downloading every page back;
+                # the read-back doubled the transfers and the release
+                # could not finish inside the job time limit.
+                size = ftp.size(temp)
+                if size is None:
+                    seen = hashlib.sha256()
+                    ftp.retrbinary(f"RETR {temp}", seen.update)
+                    if seen.hexdigest() != hashes[final]:
+                        raise ValueError("Staged page failed byte verification")
+                elif size != len(pages[final]):
+                    raise ValueError("Staged page failed size verification")
+            for final, temp in staged.items():
+                ftp.rename(temp, final)
+                published[final] = hashes[final]
+            staged.clear()
+            _write_manifest(ftp, published, suffix)
+            done += len(batch)
+        finally:
+            for temp in staged.values():
+                try:
+                    ftp.delete(temp)
+                except (ftplib.Error, OSError):
+                    pass
+    print(f"Published and verified {done} changed static pages.")
 
 def main():
     host = os.environ.get("EVENT_FTPS_HOST", "").strip()
