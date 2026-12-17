@@ -16,6 +16,7 @@ from event_illustrations import GENRES
 ILLUSTRATIONS = tuple(f"genre-{genre}.webp" for genre in GENRES)
 OG_IMAGE = "shizuoka-event-og.jpg"
 STATIC_IMAGES = (*ILLUSTRATIONS, OG_IMAGE)
+GUIDE_PAGES = ("mishima-hatsumode-2027.html",)
 EVENT = re.compile(r"[0-9]+\.html")
 HOST = re.compile(r"sv[0-9]+\.star\.ne\.jp", re.IGNORECASE)
 
@@ -35,6 +36,10 @@ def release_files(dist):
         asset = dist / illustration
         if asset.exists() or asset.is_symlink():
             names.insert(0, illustration)
+    for guide in GUIDE_PAGES:
+        asset = dist / guide
+        if asset.exists() or asset.is_symlink():
+            names.append(guide)
     pages = {}
     for name in names:
         path = dist / name
@@ -86,11 +91,21 @@ def _write_manifest(ftp, hashes, suffix):
 def deploy(ftp, pages):
     hashes = {name: digest(content) for name, content in pages.items()}
     old = remote_manifest(ftp)
-    # Publish the index first: it is the page search engines read for the
-    # site name, and it must not wait behind hundreds of detail pages.
+    # Publish guide pages and then the index first: the index links to the
+    # guide, so the guide must land before (or with) the index, and the
+    # index is the page search engines read for the site name. Neither may
+    # wait behind hundreds of detail pages.
+    def publish_order(name):
+        if name in GUIDE_PAGES:
+            return (0, name)
+        if name == "index.html":
+            return (1, name)
+        if name in STATIC_IMAGES:
+            return (2, name)
+        return (3, name)
     changed = sorted(
         (name for name in pages if old.get(name) != hashes[name]),
-        key=lambda name: (name != "index.html", name not in STATIC_IMAGES, name),
+        key=publish_order,
     )
     if not changed:
         print("Generated pages already match the last successful release.")
@@ -102,15 +117,17 @@ def deploy(ftp, pages):
     published = {name: old[name] for name in pages if name in old}
     suffix = uuid.uuid4().hex
     done = 0
-    # The index goes out alone first. Staging a whole batch before any
-    # rename would still leave the old index in place if the job is cut
-    # off while the first batch uploads, which is how the top page stayed
-    # stale even though it was first in the upload order.
+    # Guide pages and the index go out in the first small batch, renamed
+    # guide-first. Staging a whole batch before any rename would still
+    # leave the old index in place if the job is cut off while the first
+    # batch uploads, which is how the top page stayed stale even though it
+    # was first in the upload order; keeping this batch tiny avoids that
+    # while never publishing an index that links to a missing guide.
     batches = []
-    rest = changed
-    if changed[0] == "index.html":
-        batches.append(changed[:1])
-        rest = changed[1:]
+    leading = [name for name in changed if name in GUIDE_PAGES or name == "index.html"]
+    rest = [name for name in changed if name not in leading]
+    if leading:
+        batches.append(leading)
     batches.extend(rest[start:start + 40] for start in range(0, len(rest), 40))
     for batch in batches:
         staged = {}

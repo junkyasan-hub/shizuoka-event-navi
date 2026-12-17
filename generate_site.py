@@ -319,6 +319,7 @@ def generate_site():
     env = Environment(loader=FileSystemLoader(TEMPLATES_DIR), autoescape=True)
     index_template = env.get_template("index.html")
     detail_template = env.get_template("detail.html")
+    mishima_guide_template = env.get_template("guide_mishima_hatsumode_2027.html")
 
     events = fetch_events()
     calendar_events_json = extract_calendar_events(events)
@@ -342,6 +343,14 @@ def generate_site():
     featured_events = featured_events[:4]
 
     current_year = datetime.datetime.now().year
+    try:
+        from zoneinfo import ZoneInfo
+        today_jst = datetime.datetime.now(ZoneInfo("Asia/Tokyo")).date()
+    except Exception:
+        today_jst = datetime.date.today()
+    # Seasonal guide card on the top page until the New Year period ends;
+    # the article itself stays published for search and next year's update.
+    show_mishima_guide = today_jst <= datetime.date(2027, 1, 4)
 
     # Render index.html
     index_html = index_template.render(
@@ -351,12 +360,25 @@ def generate_site():
         all_tags=all_tags,
         cities=cities,
         current_year=current_year,
-        base_url=""
+        base_url="",
+        show_mishima_guide=show_mishima_guide
     )
     index_path = os.path.join(OUTPUT_DIR, "index.html")
     with open(index_path, "w", encoding="utf-8") as f:
         f.write(index_html)
     print(f"[OK] Generated: {index_path}")
+
+    # Render the seasonal Mishima Taisha New Year guide. It is a standalone
+    # article, not an event record, so it must be generated explicitly or
+    # the top-page link would point at a page that never reaches dist/.
+    mishima_guide_html = mishima_guide_template.render(
+        current_year=current_year,
+        base_url=""
+    )
+    mishima_guide_path = os.path.join(OUTPUT_DIR, "mishima-hatsumode-2027.html")
+    with open(mishima_guide_path, "w", encoding="utf-8") as f:
+        f.write(mishima_guide_html)
+    print(f"[OK] Generated: {mishima_guide_path}")
 
     # Render detail pages
     for event in events:

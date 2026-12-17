@@ -24,6 +24,9 @@ class FakeFTPS:
         data = stream.read()
         self.files[name] = b"corrupt" if self.corrupt else data
 
+    def size(self, name):
+        return len(self.files[name]) if name in self.files else None
+
     def rename(self, src, dest):
         self.files[dest] = self.files.pop(src)
         self.moves.append(dest)
@@ -39,7 +42,8 @@ class DeploymentTest(unittest.TestCase):
         pages = {"index.html": b"index", "events/10.html": b"detail"}
         ftp = FakeFTPS({"existing.txt": b"untouched"})
         deploy(ftp, pages)
-        self.assertEqual(ftp.moves, ["events/10.html", "index.html", MANIFEST])
+        # The index goes out in the first small batch, before detail pages.
+        self.assertEqual(ftp.moves, ["index.html", MANIFEST, "events/10.html", MANIFEST])
         self.assertEqual(json.loads(ftp.files[MANIFEST]), {k: digest(v) for k, v in pages.items()})
         self.assertEqual(ftp.files["existing.txt"], b"untouched")
         ftp.moves.clear()
@@ -52,6 +56,22 @@ class DeploymentTest(unittest.TestCase):
             deploy(ftp, {"index.html": b"new"})
         self.assertEqual(ftp.files, {"index.html": b"old"})
 
+    def test_guide_page_publishes_before_index(self):
+        # The top page links to the guide, so the guide must be renamed
+        # into place before the index that links to it.
+        pages = {
+            "index.html": b"index",
+            "mishima-hatsumode-2027.html": b"guide",
+            "events/10.html": b"detail",
+        }
+        ftp = FakeFTPS()
+        deploy(ftp, pages)
+        self.assertEqual(
+            ftp.moves,
+            ["mishima-hatsumode-2027.html", "index.html", MANIFEST,
+             "events/10.html", MANIFEST],
+        )
+
     def test_narrow_static_path_allowlist(self):
         with tempfile.TemporaryDirectory() as d:
             dist = Path(d)
@@ -59,6 +79,12 @@ class DeploymentTest(unittest.TestCase):
             for name in ("index.html", "manual-editor.html", "events/10.html", "unrelated.php"):
                 (dist / name).write_text("<!DOCTYPE html>")
             self.assertEqual(set(release_files(dist)), {"index.html", "manual-editor.html", "events/10.html"})
+            (dist / "mishima-hatsumode-2027.html").write_text("<!DOCTYPE html>")
+            self.assertEqual(
+                set(release_files(dist)),
+                {"index.html", "manual-editor.html", "events/10.html",
+                 "mishima-hatsumode-2027.html"},
+            )
             (dist / "events" / "other.php").write_text("<?php")
             with self.assertRaises(ValueError):
                 release_files(dist)
