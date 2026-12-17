@@ -102,8 +102,17 @@ def deploy(ftp, pages):
     published = {name: old[name] for name in pages if name in old}
     suffix = uuid.uuid4().hex
     done = 0
-    for start in range(0, len(changed), 40):
-        batch = changed[start:start + 40]
+    # The index goes out alone first. Staging a whole batch before any
+    # rename would still leave the old index in place if the job is cut
+    # off while the first batch uploads, which is how the top page stayed
+    # stale even though it was first in the upload order.
+    batches = []
+    rest = changed
+    if changed[0] == "index.html":
+        batches.append(changed[:1])
+        rest = changed[1:]
+    batches.extend(rest[start:start + 40] for start in range(0, len(rest), 40))
+    for batch in batches:
         staged = {}
         try:
             for final in batch:
