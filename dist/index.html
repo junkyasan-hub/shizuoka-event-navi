@@ -63,6 +63,9 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 .guide-feature{margin:0 0 8px}.guide-feature h2{font-size:20px;font-weight:800;margin:0 0 6px}.guide-feature-lead{font-size:13px;line-height:1.8;color:#52665a;margin:0 0 14px}
 .guide-seasonal{display:block;background:#fff;border:1px solid var(--guide-line);border-left:6px solid var(--guide-green);border-radius:16px;padding:18px 20px;margin:0 0 16px;text-decoration:none}.guide-seasonal small{display:block;font-size:11px;letter-spacing:.14em;color:#617365;margin:0 0 6px}.guide-seasonal strong{display:block;font-size:18px;line-height:1.55;margin:0 0 6px}.guide-seasonal span{display:block;font-size:13px;line-height:1.8;color:#52665a}.guide-seasonal em{display:inline-block;font-style:normal;font-weight:700;color:var(--guide-green);font-size:13px;margin-top:8px}
 @media(max-width:600px){.guide-options{grid-template-columns:1fr 1fr}.guide-shell{padding:0 16px}.guide-intro{padding:24px 0 18px}.guide-intro h1{font-size:27px}.guide-search{padding:14px;border-radius:14px}.guide-list{grid-template-columns:minmax(0,1fr);gap:12px}.guide-card{padding:17px}.guide-card h3{font-size:17px}.guide-resultbar{align-items:center}.guide-resultbar h2{font-size:18px}.guide-resultbar p{font-size:12px}.guide-presets{gap:6px}.guide-chip{padding:8px 12px;font-size:12px}.guide-results{padding-top:22px}.guide-cardbottom{padding-top:10px}header>div{padding:0 14px}header a>div>span:first-child{font-size:13px}header nav a{padding:8px}header a>div:first-child{width:30px;height:34px}header>div>div{height:58px}}
+.guide-intro{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(190px,29vw,258px);margin:18px 0 22px;padding:clamp(20px,4vw,40px);border-radius:18px;background:#193d36;color:#fff}
+.guide-intro-photo,.guide-intro::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.guide-intro-photo{object-fit:cover;object-position:72% 50%}.guide-intro::after{content:"";background:linear-gradient(90deg,rgba(10,32,28,.9),rgba(10,32,28,.52) 53%,transparent 92%),linear-gradient(0deg,rgba(10,32,28,.52),transparent 54%)}.guide-intro .guide-eyebrow,.guide-intro>p:last-child{color:#fff}.guide-intro h1{max-width:17em;text-wrap:balance}
+@media(max-width:600px){.guide-intro{min-height:190px;padding:16px 18px;margin:12px 0 18px;border-radius:14px}.guide-intro::after{background:linear-gradient(0deg,rgba(10,32,28,.95),rgba(10,32,28,.66) 48%,transparent 95%)}.guide-intro h1{font-size:clamp(22px,6vw,27px);margin-bottom:6px}.guide-intro>p:last-child{font-size:13px}}
 </style>
 
 <script type="application/ld+json">
@@ -109,6 +112,7 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
         
 <div class="guide-shell">
 <section class="guide-intro" aria-labelledby="guide-title">
+<img class="guide-intro-photo" src="shizuoka-header.webp" alt="" width="1800" height="600" fetchpriority="high">
 <p class="guide-eyebrow">SHIZUOKA / WEEKEND GUIDE</p>
 <h1 id="guide-title">次のお休み、静岡のどこへ？</h1>
 <p>開催日とエリアから、イベントやおいしいお店を見つけよう。</p>
