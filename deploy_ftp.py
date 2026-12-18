@@ -15,7 +15,8 @@ from event_illustrations import GENRES
 
 ILLUSTRATIONS = tuple(f"genre-{genre}.webp" for genre in GENRES)
 OG_IMAGE = "shizuoka-event-og.jpg"
-STATIC_IMAGES = (*ILLUSTRATIONS, OG_IMAGE)
+HERO_IMAGE = "shizuoka-header.webp"
+STATIC_IMAGES = (*ILLUSTRATIONS, OG_IMAGE, HERO_IMAGE)
 GUIDE_PAGES = (
     "mishima-hatsumode-2027.html",
     "kunozan-hatsumode-2027.html",
@@ -50,7 +51,7 @@ def release_files(dist):
         if path.is_symlink() or not path.is_file():
             raise ValueError("Missing generated static page")
         content = path.read_bytes()
-        if name in ILLUSTRATIONS:
+        if name in ILLUSTRATIONS or name == HERO_IMAGE:
             if not (len(content) > 16 and content[:4] == b"RIFF" and content[8:12] == b"WEBP"):
                 raise ValueError("Expected a non-empty WebP illustration")
         elif name == OG_IMAGE:
@@ -100,6 +101,8 @@ def deploy(ftp, pages):
     # index is the page search engines read for the site name. Neither may
     # wait behind hundreds of detail pages.
     def publish_order(name):
+        if name == HERO_IMAGE:
+            return (-1, name)
         if name in GUIDE_PAGES:
             return (0, name)
         if name == "index.html":
@@ -128,7 +131,7 @@ def deploy(ftp, pages):
     # was first in the upload order; keeping this batch tiny avoids that
     # while never publishing an index that links to a missing guide.
     batches = []
-    leading = [name for name in changed if name in GUIDE_PAGES or name == "index.html"]
+    leading = [name for name in changed if name in GUIDE_PAGES or name in {HERO_IMAGE, "index.html"}]
     rest = [name for name in changed if name not in leading]
     if leading:
         batches.append(leading)

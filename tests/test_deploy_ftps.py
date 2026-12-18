@@ -50,6 +50,18 @@ class DeploymentTest(unittest.TestCase):
         deploy(ftp, pages)
         self.assertFalse(ftp.moves)
 
+    def test_header_image_is_included_and_published_before_index(self):
+        with tempfile.TemporaryDirectory() as d:
+            dist = Path(d)
+            (dist / "events").mkdir()
+            for name in ("index.html", "manual-editor.html", "events/10.html"):
+                (dist / name).write_text("<!DOCTYPE html>")
+            (dist / "shizuoka-header.webp").write_bytes(b"RIFF1234WEBPpayload")
+            pages = release_files(dist)
+            ftp = FakeFTPS()
+            deploy(ftp, pages)
+            self.assertEqual(ftp.moves[:2], ["shizuoka-header.webp", "index.html"])
+
     def test_failed_verification_never_replaces_public_page(self):
         ftp = FakeFTPS({"index.html": b"old"}, corrupt=True)
         with self.assertRaises(ValueError):
