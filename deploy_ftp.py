@@ -16,7 +16,11 @@ from event_illustrations import GENRES
 ILLUSTRATIONS = tuple(f"genre-{genre}.webp" for genre in GENRES)
 OG_IMAGE = "shizuoka-event-og.jpg"
 STATIC_IMAGES = (*ILLUSTRATIONS, OG_IMAGE)
-GUIDE_PAGES = ("mishima-hatsumode-2027.html",)
+GUIDE_PAGES = (
+    "mishima-hatsumode-2027.html",
+    "kunozan-hatsumode-2027.html",
+    "okuni-hatsumode-2027.html",
+)
 EVENT = re.compile(r"[0-9]+\.html")
 HOST = re.compile(r"sv[0-9]+\.star\.ne\.jp", re.IGNORECASE)
 

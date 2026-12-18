@@ -72,6 +72,25 @@ class DeploymentTest(unittest.TestCase):
              "events/10.html", MANIFEST],
         )
 
+    def test_all_guides_publish_before_index(self):
+        # Every guide in the New Year feature must land before the index
+        # that links to all of them.
+        pages = {
+            "index.html": b"index",
+            "mishima-hatsumode-2027.html": b"guide-m",
+            "kunozan-hatsumode-2027.html": b"guide-k",
+            "okuni-hatsumode-2027.html": b"guide-o",
+            "events/10.html": b"detail",
+        }
+        ftp = FakeFTPS()
+        deploy(ftp, pages)
+        self.assertEqual(
+            ftp.moves,
+            ["kunozan-hatsumode-2027.html", "mishima-hatsumode-2027.html",
+             "okuni-hatsumode-2027.html", "index.html", MANIFEST,
+             "events/10.html", MANIFEST],
+        )
+
     def test_narrow_static_path_allowlist(self):
         with tempfile.TemporaryDirectory() as d:
             dist = Path(d)
@@ -84,6 +103,14 @@ class DeploymentTest(unittest.TestCase):
                 set(release_files(dist)),
                 {"index.html", "manual-editor.html", "events/10.html",
                  "mishima-hatsumode-2027.html"},
+            )
+            (dist / "kunozan-hatsumode-2027.html").write_text("<!DOCTYPE html>")
+            (dist / "okuni-hatsumode-2027.html").write_text("<!DOCTYPE html>")
+            self.assertEqual(
+                set(release_files(dist)),
+                {"index.html", "manual-editor.html", "events/10.html",
+                 "mishima-hatsumode-2027.html", "kunozan-hatsumode-2027.html",
+                 "okuni-hatsumode-2027.html"},
             )
             (dist / "events" / "other.php").write_text("<?php")
             with self.assertRaises(ValueError):

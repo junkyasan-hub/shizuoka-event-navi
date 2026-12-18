@@ -320,6 +320,8 @@ def generate_site():
     index_template = env.get_template("index.html")
     detail_template = env.get_template("detail.html")
     mishima_guide_template = env.get_template("guide_mishima_hatsumode_2027.html")
+    kunozan_guide_template = env.get_template("guide_kunozan_hatsumode_2027.html")
+    okuni_guide_template = env.get_template("guide_okuni_hatsumode_2027.html")
 
     events = fetch_events()
     calendar_events_json = extract_calendar_events(events)
@@ -348,9 +350,10 @@ def generate_site():
         today_jst = datetime.datetime.now(ZoneInfo("Asia/Tokyo")).date()
     except Exception:
         today_jst = datetime.date.today()
-    # Seasonal guide card on the top page until the New Year period ends;
-    # the article itself stays published for search and next year's update.
-    show_mishima_guide = today_jst <= datetime.date(2027, 1, 4)
+    # Seasonal New Year guide cards on the top page until the New Year
+    # period ends; the articles themselves stay published for search and
+    # next year's update.
+    show_hatsumode_guides = today_jst <= datetime.date(2027, 1, 4)
 
     # Render index.html
     index_html = index_template.render(
@@ -361,7 +364,7 @@ def generate_site():
         cities=cities,
         current_year=current_year,
         base_url="",
-        show_mishima_guide=show_mishima_guide
+        show_hatsumode_guides=show_hatsumode_guides
     )
     index_path = os.path.join(OUTPUT_DIR, "index.html")
     with open(index_path, "w", encoding="utf-8") as f:
@@ -379,6 +382,21 @@ def generate_site():
     with open(mishima_guide_path, "w", encoding="utf-8") as f:
         f.write(mishima_guide_html)
     print(f"[OK] Generated: {mishima_guide_path}")
+
+    # Render the other two New Year guides in the same feature. They are
+    # standalone articles too, so each must be generated explicitly.
+    for guide_template, guide_name in (
+        (kunozan_guide_template, "kunozan-hatsumode-2027.html"),
+        (okuni_guide_template, "okuni-hatsumode-2027.html"),
+    ):
+        guide_html = guide_template.render(
+            current_year=current_year,
+            base_url=""
+        )
+        guide_path = os.path.join(OUTPUT_DIR, guide_name)
+        with open(guide_path, "w", encoding="utf-8") as f:
+            f.write(guide_html)
+        print(f"[OK] Generated: {guide_path}")
 
     # Render detail pages
     for event in events:
