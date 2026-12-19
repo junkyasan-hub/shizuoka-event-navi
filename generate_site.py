@@ -403,6 +403,7 @@ def generate_site():
         detail_html = detail_template.render(
             event=event,
             current_year=current_year,
+            today_jst=today_jst.isoformat(),
             base_url="../"
         )
         detail_path = os.path.join(EVENTS_OUTPUT_DIR, f"{event['id']}.html")
