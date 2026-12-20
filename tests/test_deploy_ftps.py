@@ -124,6 +124,43 @@ class DeploymentTest(unittest.TestCase):
                  "mishima-hatsumode-2027.html", "kunozan-hatsumode-2027.html",
                  "okuni-hatsumode-2027.html"},
             )
+            (dist / "sitemap.xml").write_text(
+                '<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                "<url><loc>https://event.very-good.biz/</loc></url></urlset>"
+            )
+            self.assertEqual(
+                set(release_files(dist)),
+                {"index.html", "manual-editor.html", "events/10.html",
+                 "mishima-hatsumode-2027.html", "kunozan-hatsumode-2027.html",
+                 "okuni-hatsumode-2027.html", "sitemap.xml"},
+            )
             (dist / "events" / "other.php").write_text("<?php")
             with self.assertRaises(ValueError):
                 release_files(dist)
+
+    def test_sitemap_must_be_xml_urlset(self):
+        with tempfile.TemporaryDirectory() as d:
+            dist = Path(d)
+            (dist / "events").mkdir()
+            for name in ("index.html", "manual-editor.html", "events/10.html"):
+                (dist / name).write_text("<!DOCTYPE html>")
+            (dist / "sitemap.xml").write_text("<!DOCTYPE html>")
+            with self.assertRaises(ValueError):
+                release_files(dist)
+
+    def test_sitemap_publishes_with_index_before_details(self):
+        # Search engines read the sitemap early in a release; it rides in
+        # the same leading batch as the index, ahead of the detail pages.
+        pages = {
+            "index.html": b"index",
+            "sitemap.xml": b"sitemap",
+            "events/10.html": b"detail",
+        }
+        ftp = FakeFTPS()
+        deploy(ftp, pages)
+        self.assertEqual(
+            ftp.moves,
+            ["index.html", "sitemap.xml", MANIFEST,
+             "events/10.html", MANIFEST],
+        )

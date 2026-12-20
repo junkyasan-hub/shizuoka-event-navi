@@ -22,6 +22,7 @@ GUIDE_PAGES = (
     "kunozan-hatsumode-2027.html",
     "okuni-hatsumode-2027.html",
 )
+SITEMAP = "sitemap.xml"
 EVENT = re.compile(r"[0-9]+\.html")
 HOST = re.compile(r"sv[0-9]+\.star\.ne\.jp", re.IGNORECASE)
 
@@ -45,6 +46,9 @@ def release_files(dist):
         asset = dist / guide
         if asset.exists() or asset.is_symlink():
             names.append(guide)
+    sitemap = dist / SITEMAP
+    if sitemap.exists() or sitemap.is_symlink():
+        names.append(SITEMAP)
     pages = {}
     for name in names:
         path = dist / name
@@ -57,6 +61,9 @@ def release_files(dist):
         elif name == OG_IMAGE:
             if not (len(content) > 16 and content.startswith(b"\xff\xd8\xff") and content.endswith(b"\xff\xd9")):
                 raise ValueError("Expected a non-empty JPEG share image")
+        elif name == SITEMAP:
+            if not (content.lstrip().startswith(b"<?xml") and b"<urlset" in content):
+                raise ValueError("Expected a non-empty XML sitemap")
         elif not content.lstrip().lower().startswith(b"<!doctype html"):
             raise ValueError("Expected a non-empty generated HTML page")
         pages[name] = content
@@ -105,7 +112,7 @@ def deploy(ftp, pages):
             return (-1, name)
         if name in GUIDE_PAGES:
             return (0, name)
-        if name == "index.html":
+        if name in ("index.html", SITEMAP):
             return (1, name)
         if name in STATIC_IMAGES:
             return (2, name)
@@ -131,7 +138,7 @@ def deploy(ftp, pages):
     # was first in the upload order; keeping this batch tiny avoids that
     # while never publishing an index that links to a missing guide.
     batches = []
-    leading = [name for name in changed if name in GUIDE_PAGES or name in {HERO_IMAGE, "index.html"}]
+    leading = [name for name in changed if name in GUIDE_PAGES or name in {HERO_IMAGE, "index.html", SITEMAP}]
     rest = [name for name in changed if name not in leading]
     if leading:
         batches.append(leading)

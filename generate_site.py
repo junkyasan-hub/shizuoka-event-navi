@@ -11,6 +11,13 @@ TEMPLATES_DIR = "templates"
 OUTPUT_DIR = "dist"
 EVENTS_OUTPUT_DIR = os.path.join(OUTPUT_DIR, "events")
 
+SITE_BASE_URL = "https://event.very-good.biz"
+GUIDE_PAGES = (
+    "mishima-hatsumode-2027.html",
+    "kunozan-hatsumode-2027.html",
+    "okuni-hatsumode-2027.html",
+)
+
 CITY_OFFICIAL_MAP = {
     "静岡市": "https://www.visit-shizuoka.com/",
     "浜松市": "https://www.hamamatsu-navi.jp/",
@@ -311,6 +318,39 @@ def fetch_events():
     items.sort(key=lambda x: (x["is_ended"], x["id"]))
     return items
 
+def write_sitemap(events):
+    """Write dist/sitemap.xml for the pages this run actually publishes.
+
+    Only the top page, the seasonal guides and the approved events passed
+    in (the same list whose detail pages are rendered with real content)
+    are listed. Unapproved events get a noindex placeholder page instead,
+    so they must stay out of the sitemap, as must the noindex editor page.
+    No lastmod is emitted: there is no per-page modification timestamp in
+    the source data, and a fabricated one would be worse than none.
+    """
+    from xml.sax.saxutils import escape
+
+    urls = [f"{SITE_BASE_URL}/"]
+    urls.extend(f"{SITE_BASE_URL}/{name}" for name in GUIDE_PAGES)
+    urls.extend(
+        f"{SITE_BASE_URL}/events/{event['id']}.html"
+        for event in sorted(events, key=lambda e: e["id"])
+    )
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for url in urls:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{escape(url)}</loc>")
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    sitemap_path = os.path.join(OUTPUT_DIR, "sitemap.xml")
+    with open(sitemap_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"[OK] Generated: {sitemap_path} ({len(urls)} URLs)")
+    return sitemap_path
+
 def generate_site():
     print("[START] Starting static site generation with Calendar & SEO...")
 
@@ -423,6 +463,9 @@ def generate_site():
         for event_id in known_ids - published_ids:
             with open(os.path.join(EVENTS_OUTPUT_DIR, f"{event_id}.html"), "w", encoding="utf-8") as page:
                 page.write('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>掲載情報を確認中</title><main><h1>掲載情報を確認中です</h1><p>公式情報の確認が完了するまで、この情報は掲載を保留しています。イベントの中止を意味するものではありません。</p><a href="../index.html">確認済み情報の一覧へ</a></main></html>')
+    # The sitemap lists exactly the pages published above: the approved
+    # events, not the noindex placeholders written for unapproved ones.
+    write_sitemap(events)
     print("[SUCCESS] Static site generation completed successfully!")
 
 if __name__ == "__main__":
